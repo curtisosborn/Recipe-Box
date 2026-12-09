@@ -1,0 +1,46 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 120,
+      "item": "hot apple cider",
+      "qty": 4,
+      "unit": "oz"
+    },
+    {
+      "grams": 45,
+      "item": "spiced rum",
+      "qty": 1.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "Vikre amaro",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 20,
+      "item": "caramel apple butter",
+      "qty": 1,
+      "unit": "tbsp"
+    }
+  ],
+  "notes": "Gram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Heat the cider until steaming but not boiling.",
+    "Whisk the caramel apple butter into the hot cider until smooth.",
+    "Pour into a mug, stir in the rum and amaro.",
+    "Garnish with a cinnamon stick."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "rum",
+    "hot"
+  ],
+  "title": "Rotten to the Core",
+  "updated": 1791504000000
+}

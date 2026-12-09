@@ -1,0 +1,57 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 30,
+      "item": "Bumbu rum",
+      "qty": 1,
+      "unit": "oz"
+    },
+    {
+      "grams": 30,
+      "item": "pineapple rum",
+      "qty": 1,
+      "unit": "oz"
+    },
+    {
+      "grams": 22,
+      "item": "fresh lime juice",
+      "qty": 0.75,
+      "unit": "oz"
+    },
+    {
+      "grams": 30,
+      "item": "pineapple juice",
+      "qty": 1,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "Chinola passion fruit liqueur",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 8,
+      "item": "crème de banane",
+      "qty": 0.25,
+      "unit": "oz"
+    }
+  ],
+  "notes": "Gram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Add everything to a shaker with ice and shake hard for about 15 seconds.",
+    "Strain over crushed ice in a tiki glass or tall glass.",
+    "Garnish with a pineapple wedge."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "rum",
+    "tiki"
+  ],
+  "title": "Skull Island",
+  "updated": 1791504000000
+}

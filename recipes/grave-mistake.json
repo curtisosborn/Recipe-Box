@@ -1,0 +1,50 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 45,
+      "item": "Crown Royal Blackberry",
+      "qty": 1.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "blackberry liqueur (crème de mûre)",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "spiced honey syrup",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "fresh lime juice",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 90,
+      "item": "ginger beer",
+      "qty": 3,
+      "unit": "oz"
+    }
+  ],
+  "notes": "Spiced honey syrup: warm equal parts honey and water with a cinnamon stick and 2 cloves, steep 15 minutes, strain.\nGram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Fill a mule mug or tall glass with ice.",
+    "Add the Crown Royal, blackberry liqueur, honey syrup and lime and stir.",
+    "Top with the ginger beer, stir once, and garnish with blackberries and a lime wheel."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "whiskey"
+  ],
+  "title": "Grave Mistake",
+  "updated": 1791504000000
+}

@@ -1,0 +1,45 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 45,
+      "item": "vanilla vodka",
+      "qty": 1.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 22,
+      "item": "pumpkin liqueur",
+      "qty": 0.75,
+      "unit": "oz"
+    },
+    {
+      "grams": 30,
+      "item": "pumpkin cream",
+      "qty": 1,
+      "unit": "oz"
+    },
+    {
+      "grams": 22,
+      "item": "Baileys Salted Caramel",
+      "qty": 0.75,
+      "unit": "oz"
+    }
+  ],
+  "notes": "Pumpkin cream: stir together ¼ cup heavy cream, 1 tbsp pumpkin purée, 1 tsp maple syrup and a pinch of pumpkin pie spice.\nGram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Add everything to a shaker with ice and shake hard for about 15 seconds.",
+    "Strain into a chilled coupe or over ice in a rocks glass.",
+    "Dust with pumpkin pie spice."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "vodka",
+    "creamy"
+  ],
+  "title": "Oh My Gourd",
+  "updated": 1791504000000
+}

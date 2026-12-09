@@ -1,0 +1,50 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 60,
+      "item": "Espolòn blanco tequila",
+      "qty": 2,
+      "unit": "oz"
+    },
+    {
+      "grams": 22,
+      "item": "fresh lime juice",
+      "qty": 0.75,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "orange liqueur (Cointreau)",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 8,
+      "item": "Luxardo cherry juice (syrup from the jar)",
+      "qty": 0.25,
+      "unit": "oz"
+    },
+    {
+      "grams": 8,
+      "item": "almond liqueur (amaretto)",
+      "qty": 0.25,
+      "unit": "oz"
+    }
+  ],
+  "notes": "Gram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Add everything to a shaker with ice and shake hard for about 15 seconds.",
+    "Strain over fresh ice in a rocks glass.",
+    "Garnish with a Luxardo cherry."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "tequila"
+  ],
+  "title": "Die-Abolical",
+  "updated": 1791504000000
+}

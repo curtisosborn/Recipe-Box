@@ -1,0 +1,51 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 45,
+      "item": "espresso vodka",
+      "qty": 1.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "Borghetti (espresso liqueur)",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "pistachio syrup",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 30,
+      "item": "fresh espresso, cooled slightly",
+      "qty": 1,
+      "unit": "oz"
+    },
+    {
+      "grams": 30,
+      "item": "pistachio soft whip",
+      "qty": 1,
+      "unit": "oz"
+    }
+  ],
+  "notes": "Pistachio whip: whip ½ cup heavy cream with 1 tbsp pistachio syrup just to soft peaks.\nGram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Shake the vodka, Borghetti, pistachio syrup and espresso very hard with ice for 20 seconds to build foam.",
+    "Strain into a chilled coupe or martini glass.",
+    "Spoon the pistachio whip on top."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "vodka",
+    "coffee"
+  ],
+  "title": "Scare Tactics",
+  "updated": 1791504000000
+}

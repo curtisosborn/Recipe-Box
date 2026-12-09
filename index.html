@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F4AA8">
+<meta name="theme-color" content="#0F1522" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Recipe Box">
+<title>Recipe Box</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+<link rel="icon" href="icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Zilla+Slab:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8EDF4;--card:#FFFFFF;--ink:#1A2233;--muted:#586377;--blue:#1F4AA8;--blue-ink:#FFFFFF;
+  --rule:#C9D6EE;--margin:#D9483F;--chip:#DCE5F4;--line:#D3DAE6;--field:#F6F8FC;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1522;--card:#18213A;--ink:#E9EEF7;--muted:#9CA8BE;--blue:#86A8F2;--blue-ink:#0F1522;
+  --rule:#2C3B60;--margin:#E36C63;--chip:#243154;--line:#2A3552;--field:#131B30;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0F1522;--card:#18213A;--ink:#E9EEF7;--muted:#9CA8BE;--blue:#86A8F2;--blue-ink:#0F1522;
+  --rule:#2C3B60;--margin:#E36C63;--chip:#243154;--line:#2A3552;--field:#131B30;color-scheme:dark;}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:700;line-height:1.15;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 120px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 16px}
+.top h1{font-size:2rem;letter-spacing:-.01em}
+.btn{border:2px solid var(--blue);background:var(--blue);color:var(--blue-ink);border-radius:10px;padding:9px 16px;font-weight:700;line-height:1.2}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--blue);padding:9px 10px}
+.btn.danger{border-color:var(--margin);background:transparent;color:var(--margin)}
+.btn:disabled{opacity:.5;cursor:default}
+.search{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chip{flex:none;border:0;background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 13px;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--blue);color:var(--blue-ink)}
+.list{background:var(--card);border-radius:6px;margin-top:12px;overflow:hidden}
+.row{display:block;width:100%;text-align:left;border:0;background:none;padding:14px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row h2{font-size:1.25rem;font-weight:500}
+.row .meta{color:var(--muted);font-size:.9rem;margin-top:2px}
+.empty{background:var(--card);border-radius:6px;padding:28px 20px;margin-top:12px}
+.empty h2{font-size:1.4rem;margin-bottom:6px}
+.empty p{margin:0 0 16px;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* index card */
+.cardx{position:relative;background:var(--card);border-radius:4px;padding:22px 18px 22px 58px;border-top:6px solid var(--blue)}
+.cardx::before{content:"";position:absolute;top:0;bottom:0;left:42px;width:2px;background:var(--margin);opacity:.75}
+.cardx h1{font-size:1.9rem;margin-bottom:6px}
+.cardx .src{color:var(--muted);font-size:.9rem}
+.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:16px 0 6px}
+.stepper{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.stepper button{border:0;background:var(--field);width:40px;height:38px;font-size:1.2rem;font-weight:700;color:var(--blue)}
+.stepper span{min-width:108px;text-align:center;padding:0 6px;font-weight:700}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--field);padding:7px 12px;font-size:.92rem}
+.seg button[aria-pressed="true"]{background:var(--blue);color:var(--blue-ink);font-weight:700}
+.cardx h3{font-size:1.2rem;margin:22px 0 4px;color:var(--blue)}
+.ing{list-style:none;margin:0;padding:0}
+.ing li{border-bottom:1px solid var(--rule);padding:7px 0;display:flex;gap:10px}
+.ing .amt{font-weight:700;min-width:5.2em;flex:none}
+.steps{margin:0;padding-left:1.4em}
+.steps li{padding:6px 0 8px}
+.done{text-decoration:line-through;opacity:.45}
+.tmr{display:inline-block;margin:6px 6px 0 0;border:0;border-radius:999px;background:var(--chip);padding:3px 11px;font-size:.88rem;font-weight:700;color:var(--blue)}
+.notes{white-space:pre-wrap;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.back{margin:4px 0 12px -10px}
+.panel{background:var(--card);border-radius:6px;padding:18px;margin-top:16px}
+.panel h2{font-size:1.3rem;margin-bottom:8px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+.field{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--field)}
+textarea.field{min-height:120px;resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.status{margin-top:12px;color:var(--muted)}
+.err{color:var(--margin)}
+.photo{display:block;border:2px dashed var(--rule);border-radius:10px;padding:26px 16px;text-align:center;background:var(--field);font-weight:700;color:var(--blue)}
+.photo input{display:block;margin:10px auto 0;font-weight:400;color:var(--ink);max-width:100%}
+
+/* dough calculator */
+.tools{margin-top:12px}
+.opt{margin-top:14px}
+.opt .lbl{display:block;font-weight:700;margin-bottom:6px}
+.opt .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:20px 0 4px}
+.stat{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-family:"Zilla Slab",Georgia,serif;font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-size:.85rem}
+.dt{width:100%;border-collapse:collapse}
+.dt th,.dt td{padding:7px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.dt th{font-weight:400;font-size:.85rem;color:var(--muted)}
+.dt .n{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+.dt td.n:first-of-type{font-weight:700}
+.dt small{display:block;color:var(--muted);font-size:.85rem}
+
+/* cook mode */
+body.cooking{font-size:21px}
+body.cooking .cardx h1{font-size:2.2rem}
+body.cooking .ing li,body.cooking .steps li{cursor:pointer}
+
+/* timers + toast */
+#timers{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;z-index:10}
+.timer{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px 10px 16px;max-width:420px;width:100%}
+.timer b{font-size:1.3rem;font-variant-numeric:tabular-nums}
+.timer span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.timer button{border:0;background:transparent;color:inherit;font-weight:700;padding:6px}
+.timer.ring{background:var(--margin);color:#fff}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;max-width:90vw;z-index:20;display:none}
+@media (max-width:420px){.cardx{padding-left:46px}.cardx::before{left:32px}.two{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.panel,.cardx{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="muted">Loading your recipes…</p></div>
+<div id="timers"></div>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+const $app=document.getElementById("app");
+const S={recipes:new Map(),loaded:false,view:"list",id:null,q:"",tag:"",servings:null,grams:true,cook:false,
+  checked:new Set(),draft:null,editMode:"new",addTab:"photo",pasteText:"",busy:false,status:"",adjustText:"",timers:[]};
+let db=null,sample=null,imgOK=false,wakeLock=null;
+try{S.grams=localStorage.getItem("rb-grams")!=="0"}catch(e){}
+
+/* ---------- helpers ---------- */
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",3200)}
+const UNI={"½":.5,"⅓":1/3,"⅔":2/3,"¼":.25,"¾":.75,"⅛":.125,"⅜":.375,"⅝":.625,"⅞":.875};
+const UNITS=["g","gram","grams","kg","mg","ml","l","liter","liters","litre","cup","cups","c","tbsp","tbs","tablespoon","tablespoons","T","tsp","teaspoon","teaspoons","t","oz","ounce","ounces","fl oz","lb","lbs","pound","pounds","pinch","pinches","dash","dashes","clove","cloves","package","packages","pkg","packet","packets","can","cans","stick","sticks","slice","slices","quart","quarts","qt","pint","pints","pt","gallon","gallons","envelope","envelopes","jar","jars","bunch","sprig","sprigs","handful"];
+const METRIC=new Set(["g","gram","grams","kg","mg","ml","l","liter","liters","litre"]);
+function parseQty(s){
+  let m;
+  if((m=s.match(/^(\d+)\s+(\d+)\/(\d+)/)))return[+m[1]+m[2]/m[3],m[0]];
+  if((m=s.match(/^(\d*)\s*([½⅓⅔¼¾⅛⅜⅝⅞])/)))return[(+m[1]||0)+UNI[m[2]],m[0]];
+  if((m=s.match(/^(\d+)\/(\d+)/)))return[m[1]/m[2],m[0]];
+  if((m=s.match(/^(\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*\d+(?:\.\d+)?)?/)))return[+m[1],m[0]];
+  return[null,""];
+}
+function parseLine(line){
+  let s=line.trim().replace(/^[-•*]\s*/,"");if(!s)return null;
+  let grams=null;const gm=s.match(/\(\s*~?(\d+(?:\.\d+)?)\s*g\s*\)\s*$/i);
+  if(gm){grams=+gm[1];s=s.slice(0,gm.index).trim()}
+  const[qty,raw]=parseQty(s);s=s.slice(raw.length).trim();
+  let unit="";
+  if(qty!=null){const lower=s.toLowerCase();
+    for(const u of UNITS.slice().sort((a,b)=>b.length-a.length)){
+      const cmp=(u==="T"||u==="t")?s:lower;
+      if(cmp.startsWith(u)&&(cmp.length===u.length||/[\s.,]/.test(cmp[u.length]))){unit=s.slice(0,u.length);s=s.slice(u.length).replace(/^[.,]?\s*/,"");break}}}
+  if(qty!=null&&unit&&METRIC.has(unit.toLowerCase())&&grams==null&&/^g|gram/i.test(unit))grams=qty;
+  return{qty,unit,item:s,grams};
+}
+function fmtFrac(x){
+  if(x>=20)return String(Math.round(x));
+  if(x>0&&x<.125)return"⅛";
+  const w=Math.floor(x),f=x-w;const opts=[[0,""],[1/8,"⅛"],[1/4,"¼"],[1/3,"⅓"],[3/8,"⅜"],[1/2,"½"],[5/8,"⅝"],[2/3,"⅔"],[3/4,"¾"],[7/8,"⅞"],[1,""]];
+  let best=opts[0];for(const o of opts)if(Math.abs(o[0]-f)<Math.abs(best[0]-f))best=o;
+  const whole=best[0]===1?w+1:w;
+  if(!best[1])return String(whole||0);return(whole?whole:"")+best[1];
+}
+function fmtNum(x,unit){if(x==null)return"";if(unit&&METRIC.has(unit.toLowerCase()))return fmtG(x);return fmtFrac(x)}
+function fmtG(g){if(g<10)return String(Math.round(g*10)/10);if(g<100)return String(Math.round(g));return String(Math.round(g/5)*5)}
+function lineOf(i){return[i.qty!=null?fmtFrac(i.qty):"",i.unit,i.item].filter(Boolean).join(" ")+(i.grams!=null&&!(i.unit&&METRIC.has(i.unit.toLowerCase()))?` (${fmtG(i.grams)} g)`:"")}
+function normalize(r){
+  r=r&&typeof r==="object"?r:{};
+  const ings=Array.isArray(r.ingredients)?r.ingredients:[];
+  return{title:String(r.title||"Untitled recipe").slice(0,140),servings:Math.max(1,Math.round(+r.servings||4)),
+    tags:(Array.isArray(r.tags)?r.tags:String(r.tags||"").split(",")).map(t=>String(t).trim().toLowerCase()).filter(Boolean).slice(0,8),
+    ingredients:ings.map(i=>typeof i==="string"?parseLine(i):{qty:i.qty==null||i.qty===""||isNaN(+i.qty)?null:+i.qty,unit:String(i.unit||""),item:String(i.item||i.name||""),grams:i.grams==null||isNaN(+i.grams)?null:+i.grams}).filter(i=>i&&(i.item||i.qty!=null)),
+    steps:(Array.isArray(r.steps)?r.steps:[]).map(s=>String(s).replace(/^\s*\d+[.)]\s*/,"").trim()).filter(Boolean),
+    notes:String(r.notes||""),source:String(r.source||"")};
+}
+const sorted=()=>[...S.recipes.values()].sort((a,b)=>a.title.localeCompare(b.title));
+
+/* ---------- storage ---------- */
+/* Family recipes live in recipes/<id>.json, listed in recipes/index.json.
+   Adds and edits on this phone are kept in localStorage and override a file with the same id.
+   Deleting a file recipe hides it on this phone only. */
+const CUSTOM_KEY="rb-custom",HIDDEN_KEY="rb-hidden";
+function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"null")}catch(e){return null}}
+function loadCustom(){const a=readStore(CUSTOM_KEY);return new Map((Array.isArray(a)?a:[]).filter(r=>r&&r.id).map(r=>[r.id,r]))}
+function loadHidden(){const a=readStore(HIDDEN_KEY);return new Set(Array.isArray(a)?a.filter(x=>typeof x==="string"):[])}
+function saveCustom(map){try{localStorage.setItem(CUSTOM_KEY,JSON.stringify([...map.values()]))}catch(e){}}
+function saveHidden(set){try{localStorage.setItem(HIDDEN_KEY,JSON.stringify([...set]))}catch(e){}}
+async function loadBundled(){
+  const res=await fetch("recipes/index.json",{cache:"no-cache"});
+  if(!res.ok)throw new Error("index");
+  const index=await res.json();
+  const ids=Array.isArray(index)?index:(index.recipes||[]);
+  const rows=await Promise.all(ids.map(async id=>{
+    const key=String(id).replace(/\.json$/i,"");
+    if(!key||key.includes("/")||key.includes("\\"))return null;
+    try{
+      const r=await fetch("recipes/"+key+".json",{cache:"no-cache"});
+      if(!r.ok)return null;
+      const data=await r.json();
+      if(!data||typeof data!=="object")return null;
+      return {...data,id:typeof data.id==="string"&&data.id?data.id:key};
+    }catch(e){return null}
+  }));
+  return rows.filter(Boolean);
+}
+function applyBox(bundled){
+  S.bundledIds=new Set(bundled.map(r=>r.id));
+  const custom=loadCustom(),hidden=loadHidden(),map=new Map();
+  for(const r of bundled)if(!hidden.has(r.id))map.set(r.id,r);
+  for(const [id,r] of custom)if(!hidden.has(id))map.set(id,r);
+  S.recipes=map;
+}
+async function saveRecipe(r){
+  r.updated=Date.now();const {id,...body}=r;
+  if(db){try{await db.collection("recipes").doc(id).set(body)}catch(e){toast(e&&e.code==="quota_exceeded"?"Your box is full. Delete a few recipes to add more.":"Couldn't save. Check your connection and try again.");return false}}
+  S.recipes.set(id,r);
+  if(!db){const custom=loadCustom();custom.set(id,r);saveCustom(custom);const hidden=loadHidden();if(hidden.delete(id))saveHidden(hidden)}
+  return true;
+}
+async function deleteRecipe(id){
+  if(db){try{await db.collection("recipes").doc(id).delete()}catch(e){toast("Couldn't delete. Try again.");return}}
+  S.recipes.delete(id);
+  if(!db){
+    const custom=loadCustom();custom.delete(id);saveCustom(custom);
+    if(S.bundledIds&&S.bundledIds.has(id)){const hidden=loadHidden();hidden.add(id);saveHidden(hidden)}
+  }
+}
+
+/* ---------- views ---------- */
+function render(){
+  document.body.classList.toggle("cooking",S.cook&&S.view==="detail");
+  if(S.view==="detail"&&S.recipes.has(S.id))return renderDetail();
+  if(S.view==="edit")return renderEdit();
+  if(S.view==="add")return renderAdd();
+  if(S.view==="dough")return renderDough();
+  S.view="list";renderList();
+}
+
+/* ---------- pizza dough calculator ---------- */
+const DOUGH={thin:{label:"Thin",dens:1.6,water:58,oil:3,sugar:0},regular:{label:"Regular",dens:2.11,water:62,oil:2,sugar:1},thick:{label:"Thick",dens:2.75,water:65,oil:4,sugar:2}};
+const YEAST={idy:["Instant yeast",1],ady:["Active dry yeast",1.25],fresh:["Fresh yeast",3]};
+let D={size:16,count:6,thick:"regular",gf:false,yeast:"idy",ferment:"cold"};
+try{const s=JSON.parse(localStorage.getItem("rb-dough")||"{}");if(s&&typeof s==="object")Object.assign(D,s)}catch(e){}
+if(!DOUGH[D.thick])D.thick="regular";if(!YEAST[D.yeast])D.yeast="idy";
+function saveD(){try{localStorage.setItem("rb-dough",JSON.stringify(D))}catch(e){}}
+function doughCalc(){
+  const t=DOUGH[D.thick];
+  const ball=Math.round(Math.PI*(D.size/2)**2*t.dens/5)*5;
+  const total=ball*D.count;
+  const water=t.water+(D.gf?15:0);
+  const ypct=+((D.ferment==="cold"?0.3:0.8)*YEAST[D.yeast][1]).toFixed(2);
+  const rows=[[D.gf?"Gluten-free pizza flour blend":"Bread flour (or 00 flour)",100],["Water",water],["Salt",2.5],["Olive oil",t.oil],["Sugar",t.sugar],[YEAST[D.yeast][0],ypct]].filter(r=>r[1]>0);
+  const sum=rows.reduce((a,r)=>a+r[1],0);const flour=total*100/sum;
+  return{ball,total,water,flour,rows:rows.map(([name,pct])=>({name,pct,g:flour*pct/100}))};
+}
+function yeastHint(g){return D.yeast==="fresh"?"":`about ${fmtFrac(g/3.1)} tsp`}
+function doughSteps(c){
+  const t=DOUGH[D.thick],cold=D.ferment==="cold",s=[];
+  const sug=t.sugar?" and sugar":"";
+  if(D.yeast==="ady")s.push(`Stir the yeast${sug} into ${cold?"cool (about 70°F)":"lukewarm (about 100°F)"} water and let it sit 10 minutes, until foamy.`);
+  else s.push(`Stir the yeast${sug} into ${cold?"cool (about 70°F)":"lukewarm (about 95°F)"} water until dissolved.`);
+  if(D.gf)s.push("Add the flour, salt and oil and mix 3 to 4 minutes into a thick, sticky dough. Gluten-free dough doesn't need kneading.");
+  else{s.push("Add the flour and mix until no dry flour is left. Cover and let it rest 20 minutes.");
+    s.push("Add the salt and oil and knead 8 to 10 minutes, until the dough is smooth and springy.");}
+  const div=`Divide into ${D.count} ball${D.count===1?"":"s"} of ${c.ball} g${D.gf?" with oiled hands":""}`;
+  if(cold){s.push(`${div}. Put each in a lightly oiled container or zip-top bag and refrigerate 2 to 4 days (at least a full day).`);
+    s.push("Take the dough out 2 to 3 hours before baking so it warms up and relaxes.");}
+  else{s.push("Cover and let the dough rise at room temperature until doubled, about 1 to 2 hours.");
+    s.push(`${div}, cover, and let them rise 1 hour more.`);}
+  s.push("About an hour before baking, put a pizza steel or stone on the upper-middle rack and heat the oven as hot as it goes (500 to 550°F).");
+  if(D.gf)s.push(`Press each ball out to ${D.size} inches on parchment with oiled hands (it won't stretch). Bake it plain for 5 minutes, then top it and bake 8 to 10 minutes more.`);
+  else if(D.thick==="thick")s.push(`Press each ball into an oiled ${D.size}-inch pan and let it rise 30 minutes. Top it and bake 12 to 15 minutes, until the bottom is deep golden.`);
+  else s.push(`Stretch each ball to ${D.size} inches on a floured counter, top it lightly, and bake 6 to 8 minutes, until the crust is browned and the cheese bubbles.`);
+  return s;
+}
+function doughTitle(){return`Pizza Dough, ${D.count} × ${D.size}" ${DOUGH[D.thick].label.toLowerCase()}${D.gf?", gluten-free":""}`}
+function renderDough(){
+  const c=doughCalc(),steps=doughSteps(c);
+  const seg=(k,opts,label)=>`<div class="seg" role="group" aria-label="${label}">${opts.map(([v,l])=>`<button data-act="d-set" data-k="${k}" data-v="${v}" aria-pressed="${String(D[k])===String(v)}">${l}</button>`).join("")}</div>`;
+  const stepper=(k,label,text)=>`<div class="stepper" role="group" aria-label="${label}"><button data-act="d-step" data-k="${k}" data-d="-1" aria-label="Less">−</button><span>${text}</span><button data-act="d-step" data-k="${k}" data-d="1" aria-label="More">+</button></div>`;
+  $app.innerHTML=`<button class="btn quiet back" data-act="home">‹ All recipes</button>
+  <article class="cardx">
+    <h1>Pizza Dough Calculator</h1>
+    <div class="src">Pick a size, count and style. Everything is weighed in grams.</div>
+    <div class="opt"><span class="lbl">Pizza size</span><div class="row2">${stepper("size","Pizza size",D.size+" inch")}
+      ${[10,12,14,16,18].map(n=>`<button class="chip" data-act="d-set" data-k="size" data-v="${n}" aria-pressed="${D.size===n}">${n}"</button>`).join("")}</div></div>
+    <div class="opt"><span class="lbl">How many pizzas</span><div class="row2">${stepper("count","Number of pizzas",D.count+" pizza"+(D.count===1?"":"s"))}</div></div>
+    <div class="opt"><span class="lbl">Crust</span><div class="row2">${seg("thick",[["thin","Thin"],["regular","Regular"],["thick","Thick"]],"Crust thickness")}${seg("gf",[["false","Regular flour"],["true","Gluten-free"]],"Flour")}</div></div>
+    <div class="opt"><span class="lbl">Rise</span><div class="row2">${seg("ferment",[["cold","Fridge, 2–4 days"],["same","Same day"]],"Rise")}</div></div>
+    <div class="opt"><span class="lbl">Yeast</span><div class="row2">${seg("yeast",[["idy","Instant"],["ady","Active dry"],["fresh","Fresh"]],"Yeast type")}</div></div>
+    <div class="stats">
+      <div class="stat"><b>${c.ball} g</b><small>each dough ball</small></div>
+      <div class="stat"><b>${fmtG(c.total)} g</b><small>total dough</small></div>
+      <div class="stat"><b>${c.water}%</b><small>hydration</small></div>
+    </div>
+    <h3>Ingredients</h3>
+    <table class="dt"><thead><tr><th>Ingredient</th><th class="n">Amount</th><th class="n">Baker's %</th></tr></thead><tbody>
+    ${c.rows.map(r=>`<tr><td>${esc(r.name)}${/yeast/i.test(r.name)&&yeastHint(r.g)?`<small>${yeastHint(r.g)}</small>`:""}</td><td class="n">${fmtG(r.g)} g</td><td class="n">${r.pct}%</td></tr>`).join("")}
+    </tbody></table>
+    <h3>Steps</h3><ol class="steps">${steps.map((s,k)=>`<li><div>${esc(s)}</div>${timerChips(s,"Dough step "+(k+1))}</li>`).join("")}</ol>
+    ${D.gf?`<h3>Notes</h3><p class="notes">Use a blend made for pizza or bread (one with xanthan gum or psyllium). All-purpose gluten-free flour makes a crumbly crust.</p>`:""}
+  </article>
+  <div class="actions"><button class="btn" data-act="d-save">Save to Recipe Box</button><button class="btn ghost" data-act="d-copy">Copy recipe</button></div>`;
+}
+function doughText(){
+  const c=doughCalc();
+  return doughTitle()+"\n\nIngredients\n"+c.rows.map(r=>`${fmtG(r.g)} g ${r.name} (${r.pct}%)`).join("\n")+"\n\nSteps\n"+doughSteps(c).map((s,k)=>`${k+1}. ${s}`).join("\n");
+}
+function renderList(){
+  if(!S.loaded){$app.innerHTML='<p class="muted">Loading your recipes…</p>';return}
+  const all=sorted();const tags=[...new Set(all.flatMap(r=>r.tags||[]))].sort();
+  $app.innerHTML=`<div class="top"><h1>Recipe Box</h1><button class="btn" data-act="add">Add recipe</button></div>
+  <div class="list tools" style="margin:0 0 14px"><button class="row" data-act="dough"><h2>Pizza dough calculator</h2><div class="meta">Gram weights for any size, count and crust</div></button></div>
+  ${all.length?`<input class="search" id="q" type="search" placeholder="Search ${all.length} recipe${all.length===1?"":"s"}" value="${esc(S.q)}" aria-label="Search recipes">
+  ${tags.length?`<div class="chips">${["",...tags].map(t=>`<button class="chip" data-act="tag" data-tag="${esc(t)}" aria-pressed="${S.tag===t}">${t?esc(t):"All"}</button>`).join("")}</div>`:""}
+  <div id="items"></div>`:`<div class="empty"><h2>Your box is empty</h2><p>Snap a photo of a recipe card or clipping, paste one from a website, or type it in. There's no limit on how many you keep.</p><button class="btn" data-act="add">Add your first recipe</button></div>`}`;
+  renderItems();
+}
+function renderItems(){
+  const el=document.getElementById("items");if(!el)return;
+  const q=S.q.trim().toLowerCase();
+  const list=sorted().filter(r=>(!S.tag||(r.tags||[]).includes(S.tag))&&(!q||(r.title+" "+(r.tags||[]).join(" ")+" "+r.ingredients.map(i=>i.item).join(" ")).toLowerCase().includes(q)));
+  el.innerHTML=list.length?`<div class="list">${list.map(r=>`<button class="row" data-act="open" data-id="${esc(r.id)}"><h2>${esc(r.title)}</h2><div class="meta">Serves ${r.servings}${(r.tags||[]).length?", "+r.tags.map(esc).join(", "):""}</div></button>`).join("")}</div>`
+    :`<p class="muted" style="margin-top:16px">No recipes match that search.</p>`;
+}
+function timerChips(text,label){
+  const out=[];const re=/(\d+)(?:\s*(?:-|–|to)\s*(\d+))?\s*(hours?|hrs?|minutes?|mins?)\b/gi;let m;
+  while((m=re.exec(text))){const n=+(m[2]||m[1]);const mins=/^h/i.test(m[3])?n*60:n;if(mins>0&&mins<=24*60)out.push(`<button class="tmr" data-act="timer" data-min="${mins}" data-label="${esc(label)}">⏱ ${mins>=60&&mins%60===0?mins/60+" hr":mins+" min"}</button>`)}
+  return out.join("");
+}
+function renderDetail(){
+  const r=S.recipes.get(S.id);const serv=S.servings||r.servings;const f=serv/r.servings;
+  const anyG=r.ingredients.some(i=>i.grams!=null);
+  const ing=r.ingredients.map((i,k)=>{
+    let amt="";
+    if(S.grams&&i.grams!=null)amt=fmtG(i.grams*f)+" g";
+    else if(i.qty!=null)amt=(fmtNum(i.qty*f,i.unit)+" "+(i.unit||"")).trim();
+    const key="i"+k;
+    return`<li data-act="check" data-key="${key}" class="${S.checked.has(key)?"done":""}"><span class="amt">${esc(amt)}</span><span>${esc(i.item)}</span></li>`;
+  }).join("");
+  const steps=r.steps.map((s,k)=>{const key="s"+k;return`<li class="${S.checked.has(key)?"done":""}"><div data-act="check" data-key="${key}">${esc(s)}</div>${timerChips(s,"Step "+(k+1))}</li>`}).join("");
+  $app.innerHTML=`<button class="btn quiet back" data-act="home">‹ All recipes</button>
+  <article class="cardx">
+    <h1>${esc(r.title)}</h1>
+    ${r.source?`<div class="src">${esc(r.source)}</div>`:""}
+    <div class="controls">
+      <div class="stepper" role="group" aria-label="Servings"><button data-act="serv" data-d="-1" aria-label="Fewer servings">−</button><span>${serv} serving${serv===1?"":"s"}</span><button data-act="serv" data-d="1" aria-label="More servings">+</button></div>
+      ${anyG?`<div class="seg" role="group" aria-label="Units"><button data-act="units" data-g="1" aria-pressed="${S.grams}">Grams</button><button data-act="units" data-g="0" aria-pressed="${!S.grams}">Cups &amp; spoons</button></div>`:""}
+    </div>
+    ${S.cook?`<p class="muted" style="margin:6px 0 0">Tap an ingredient or step to cross it off.</p>`:""}
+    <h3>Ingredients</h3><ul class="ing">${ing||'<li class="muted">None listed</li>'}</ul>
+    <h3>Steps</h3><ol class="steps">${steps||'<li class="muted">None listed</li>'}</ol>
+    ${r.notes?`<h3>Notes</h3><p class="notes">${esc(r.notes)}</p>`:""}
+  </article>
+  <div class="actions">
+    <button class="btn" data-act="cook">${S.cook?"Done cooking":"Start cooking"}</button>
+    <button class="btn ghost" data-act="edit">Edit</button>
+    ${sample?`<button class="btn ghost" data-act="adjust-open">Change with Claude</button>`:""}
+    <button class="btn quiet" data-act="del" style="color:var(--margin)">Delete</button>
+  </div>
+  <div id="adjust"></div>`;
+  if(S.adjustOpen)renderAdjust();
+}
+function renderAdjust(){
+  const el=document.getElementById("adjust");if(!el)return;
+  el.innerHTML=`<div class="panel"><h2>Change this recipe</h2>
+  <label for="adj">What should change? <small>Claude rewrites the recipe and you review it before saving.</small></label>
+  <textarea class="field" id="adj" placeholder="Use butter instead of margarine and add cheese. Double it for a crowd.">${esc(S.adjustText)}</textarea>
+  <div class="actions"><button class="btn" data-act="adjust-go" ${S.busy?"disabled":""}>${S.busy?"Rewriting…":"Rewrite recipe"}</button><button class="btn quiet" data-act="adjust-close">Cancel</button></div>
+  <div class="status ${S.statusErr?"err":""}">${esc(S.status)}</div></div>`;
+}
+function renderAdd(){
+  const tab=S.addTab==="photo"&&!(sample&&imgOK)?(sample?"paste":"type"):S.addTab;
+  const tabBtn=(k,l)=>`<button class="chip" data-act="tab" data-tab="${k}" aria-pressed="${tab===k}">${l}</button>`;
+  $app.innerHTML=`<button class="btn quiet back" data-act="home">‹ All recipes</button>
+  <div class="panel"><h2>Add a recipe</h2>
+  <div class="tabs">${sample&&imgOK?tabBtn("photo","From a photo"):""}${sample?tabBtn("paste","Paste text"):""}${tabBtn("type","Type it in")}</div>
+  ${tab==="photo"?`<label class="photo">Take or choose a photo of a recipe card, cookbook page, or clipping<input type="file" id="pic" accept="image/*"></label>
+     <p class="muted" style="margin:10px 0 0">Claude reads it, fills in the recipe with gram weights, and you check it before saving.</p>`:""}
+  ${tab==="paste"?`<label for="paste">Paste a recipe <small>from a website, email, or notes app</small></label>
+     <textarea class="field" id="paste" style="min-height:200px">${esc(S.pasteText)}</textarea>
+     <div class="actions"><button class="btn" data-act="paste-go" ${S.busy?"disabled":""}>${S.busy?"Reading…":"Read recipe"}</button></div>`:""}
+  ${tab==="type"?`<div class="actions" style="margin-top:4px"><button class="btn" data-act="blank">Start a blank recipe</button></div>`:""}
+  <div class="status ${S.statusErr?"err":""}">${esc(S.status)}</div></div>`;
+  const pic=document.getElementById("pic");if(pic)pic.addEventListener("change",()=>pic.files[0]&&importFrom(null,pic.files[0]));
+}
+function renderEdit(){
+  const d=S.draft||normalize({});
+  $app.innerHTML=`<button class="btn quiet back" data-act="${S.editMode==="edit"||S.editMode==="revise"?"back-detail":"home"}">‹ Cancel</button>
+  <div class="panel"><h2>${S.editMode==="edit"?"Edit recipe":S.editMode==="revise"?"Review Claude's changes":"Check the recipe"}</h2>
+  <label for="f-title">Name</label><input class="field" id="f-title" value="${esc(d.title)}">
+  <div class="two"><div><label for="f-serv">Servings</label><input class="field" id="f-serv" type="number" min="1" inputmode="numeric" value="${d.servings}"></div>
+  <div><label for="f-tags">Tags <small>comma separated</small></label><input class="field" id="f-tags" value="${esc(d.tags.join(", "))}" placeholder="dinner, beef"></div></div>
+  <label for="f-ing">Ingredients <small>one per line, grams in brackets: 2 cups flour (250 g)</small></label>
+  <textarea class="field" id="f-ing" style="min-height:220px">${esc(d.ingredients.map(lineOf).join("\n"))}</textarea>
+  <label for="f-steps">Steps <small>one per line</small></label>
+  <textarea class="field" id="f-steps" style="min-height:220px">${esc(d.steps.join("\n"))}</textarea>
+  <label for="f-notes">Notes</label><textarea class="field" id="f-notes">${esc(d.notes)}</textarea>
+  <label for="f-src">Source</label><input class="field" id="f-src" value="${esc(d.source)}" placeholder="Grandma's card, a website, a cookbook">
+  <div class="actions">${S.editMode==="revise"
+    ?`<button class="btn" data-act="save" data-as="replace">Replace original</button><button class="btn ghost" data-act="save" data-as="new">Save as new recipe</button>`
+    :`<button class="btn" data-act="save" data-as="${S.editMode==="edit"?"replace":"new"}">Save recipe</button>`}</div></div>`;
+  window.scrollTo(0,0);
+}
+function readForm(){
+  const v=id=>document.getElementById(id).value;
+  return normalize({title:v("f-title").trim(),servings:v("f-serv"),tags:v("f-tags"),
+    ingredients:v("f-ing").split("\n").map(parseLine).filter(Boolean),steps:v("f-steps").split("\n"),notes:v("f-notes").trim(),source:v("f-src").trim()});
+}
+
+/* ---------- Claude ---------- */
+const SHAPE=`Reply with only a JSON object in this exact shape:
+{"title": string, "servings": number, "tags": [string], "ingredients": [{"qty": number or null, "unit": string, "item": string, "grams": number or null}], "steps": [string], "notes": string, "source": string}
+Rules:
+- qty is a decimal number (1.5, not "1 1/2"). unit is short and as written (cup, tbsp, tsp, lb, oz, package, clove, g, ml) or "" for countable items like eggs.
+- item holds the ingredient plus any prep ("onion, chopped").
+- grams is your best estimate of that ingredient amount's weight in grams, using common references (water 237 g per cup, all-purpose flour 125 g per cup, granulated sugar 200 g per cup, butter 227 g per cup, table salt 6 g per tsp, active dry yeast 7 g per packet, large egg 50 g). Use null only for "to taste" or truly unmeasurable items.
+- steps: one string per step, no numbering, keep oven temperatures and times.
+- tags: 1 to 4 short lowercase words (meal type, main ingredient, cuisine).
+- source: where the recipe came from if stated, else "".`;
+function samplErr(e){const c=e&&e.code;
+  if(c==="not_granted"||c==="sampling_disabled")return"Claude isn't available here, so type the recipe in instead.";
+  if(c==="rate_limited")return"You've hit your Claude usage limit for now. Try again later.";
+  if(c==="image_rejected")return"That photo couldn't be read. Try a JPEG or PNG under 20 MB.";
+  if(c==="invalid_json")return"Claude's answer didn't come back as a recipe. Try again.";
+  if(c==="refused")return"Claude couldn't work with that. Try different text.";
+  return"Something went wrong reaching Claude. Try again.";}
+async function importFrom(text,image){
+  if(S.busy)return;S.busy=true;S.statusErr=false;S.status=image?"Reading the photo. This takes 20–60 seconds…":"Reading the recipe…";render();
+  try{
+    const prompt=(image?"The attached image shows a recipe (a card, cookbook page, screenshot or newspaper clipping). Transcribe it into structured form.\n\n":"Turn the following text into a structured recipe. Ignore ads, life stories and comments.\n\nTEXT:\n"+text.slice(0,30000)+"\n\n")+SHAPE;
+    const out=await sample.json(prompt,image?{images:image}:{});
+    S.draft=normalize(out);S.editMode="new";S.view="edit";S.status="";S.pasteText="";
+  }catch(e){S.status=samplErr(e);S.statusErr=true}
+  S.busy=false;render();
+}
+async function adjustRecipe(){
+  const r=S.recipes.get(S.id);const req=S.adjustText.trim();if(!req||S.busy)return;
+  S.busy=true;S.statusErr=false;S.status="Rewriting. This takes 20–60 seconds…";renderAdjust();
+  try{
+    const {id,updated,...body}=r;
+    const out=await sample.json("Here is a recipe as JSON:\n"+JSON.stringify(body)+"\n\nRevise it as follows: "+req+"\n\nReturn the full revised recipe. Keep every grams value consistent with its amount. In notes, keep any existing notes and add one or two sentences on what changed.\n\n"+SHAPE,{cache:false});
+    S.draft=normalize(out);S.editMode="revise";S.view="edit";S.status="";S.adjustOpen=false;S.adjustText="";
+    S.busy=false;render();return;
+  }catch(e){S.status=samplErr(e);S.statusErr=true}
+  S.busy=false;renderAdjust();
+}
+
+/* ---------- timers ---------- */
+let tick=null;
+function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=880;g.gain.value=.2;o.connect(g).connect(A.destination);o.start(A.currentTime+t);o.stop(A.currentTime+t+.2)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+function drawTimers(){
+  const el=document.getElementById("timers");const now=Date.now();
+  el.innerHTML=S.timers.map(t=>{const left=Math.max(0,Math.round((t.end-now)/1000));const mm=Math.floor(left/60),ss=String(left%60).padStart(2,"0");
+    return`<div class="timer ${left===0?"ring":""}"><b>${left===0?"Done":mm+":"+ss}</b><span>${esc(t.label)}</span><button data-act="timer-x" data-id="${t.id}">${left===0?"OK":"Cancel"}</button></div>`}).join("");
+  S.timers.forEach(t=>{if(!t.rang&&t.end<=now){t.rang=true;beep()}});
+  if(!S.timers.length&&tick){clearInterval(tick);tick=null}
+}
+function startTimer(min,label){S.timers.push({id:uid(),end:Date.now()+min*60000,label:label+", "+min+" min"});if(!tick)tick=setInterval(drawTimers,1000);drawTimers()}
+
+async function setCook(on){
+  S.cook=on;if(!on)S.checked.clear();
+  try{if(on&&navigator.wakeLock){wakeLock=await navigator.wakeLock.request("screen")}else if(wakeLock){await wakeLock.release();wakeLock=null}}catch(e){}
+  render();
+}
+document.addEventListener("visibilitychange",()=>{if(S.cook&&document.visibilityState==="visible"&&navigator.wakeLock){navigator.wakeLock.request("screen").then(w=>wakeLock=w).catch(()=>{})}});
+
+/* ---------- events ---------- */
+document.addEventListener("input",e=>{
+  if(e.target.id==="q"){S.q=e.target.value;renderItems()}
+  if(e.target.id==="paste")S.pasteText=e.target.value;
+  if(e.target.id==="adj")S.adjustText=e.target.value;
+});
+document.addEventListener("click",async e=>{
+  const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act;
+  if(act==="add"){S.view="add";S.status="";render()}
+  else if(act==="dough"){S.view="dough";render();window.scrollTo(0,0)}
+  else if(act==="d-set"){let v=a.dataset.v;v=v==="true"?true:v==="false"?false:/^\d+$/.test(v)?+v:v;D[a.dataset.k]=v;saveD();render()}
+  else if(act==="d-step"){const k=a.dataset.k,lim=k==="size"?[6,24]:[1,40];D[k]=Math.min(lim[1],Math.max(lim[0],D[k]+ +a.dataset.d));saveD();render()}
+  else if(act==="d-copy"){try{await navigator.clipboard.writeText(doughText());toast("Recipe copied")}catch(e){toast("Couldn't copy here. Save it to your Recipe Box instead.")}}
+  else if(act==="d-save"){
+    const c=doughCalc();
+    const rec={id:uid(),created:Date.now(),title:doughTitle(),servings:D.count,tags:["pizza","dough"],
+      ingredients:c.rows.map(r=>{const g=r.g<10?Math.round(r.g*10)/10:Math.round(r.g);return{qty:g,unit:"g",item:r.name+(/yeast/i.test(r.name)&&yeastHint(r.g)?` (${yeastHint(r.g)})`:""),grams:g}}),
+      steps:doughSteps(c),notes:`Each ball is ${c.ball} g. Hydration ${c.water}%.`,source:"Recipe Box dough calculator"};
+    a.disabled=true;const ok=await saveRecipe(rec);a.disabled=false;
+    if(ok){S.id=rec.id;S.view="detail";S.servings=null;S.checked.clear();render();window.scrollTo(0,0);toast("Saved to your Recipe Box")}
+  }
+  else if(act==="home"){S.view="list";S.cook&&setCook(false);S.status="";render();window.scrollTo(0,0)}
+  else if(act==="tag"){S.tag=a.dataset.tag;renderList()}
+  else if(act==="open"){S.id=a.dataset.id;S.view="detail";S.servings=null;S.checked.clear();S.adjustOpen=false;render();window.scrollTo(0,0)}
+  else if(act==="serv"){const r=S.recipes.get(S.id);S.servings=Math.max(1,(S.servings||r.servings)+ +a.dataset.d);render()}
+  else if(act==="units"){S.grams=a.dataset.g==="1";try{localStorage.setItem("rb-grams",S.grams?"1":"0")}catch(e){}render()}
+  else if(act==="check"){if(!S.cook)return;const k=a.dataset.key;S.checked.has(k)?S.checked.delete(k):S.checked.add(k);render()}
+  else if(act==="cook")setCook(!S.cook);
+  else if(act==="timer"){startTimer(+a.dataset.min,a.dataset.label)}
+  else if(act==="timer-x"){S.timers=S.timers.filter(t=>t.id!==a.dataset.id);drawTimers()}
+  else if(act==="edit"){const r=S.recipes.get(S.id);S.draft=normalize(r);S.editMode="edit";S.view="edit";render()}
+  else if(act==="back-detail"){S.view="detail";render()}
+  else if(act==="del"){const r=S.recipes.get(S.id);if(confirm(`Delete "${r.title}"? This can't be undone.`)){await deleteRecipe(S.id);S.view="list";render();toast("Recipe deleted")}}
+  else if(act==="adjust-open"){S.adjustOpen=true;S.status="";renderAdjust();document.getElementById("adj").focus()}
+  else if(act==="adjust-close"){S.adjustOpen=false;document.getElementById("adjust").innerHTML=""}
+  else if(act==="adjust-go")adjustRecipe();
+  else if(act==="tab"){S.addTab=a.dataset.tab;S.status="";render()}
+  else if(act==="paste-go"){if(S.pasteText.trim().length<20){S.status="Paste the whole recipe first.";S.statusErr=true;return render()}importFrom(S.pasteText,null)}
+  else if(act==="blank"){S.draft=normalize({title:""});S.draft.title="";S.editMode="new";S.view="edit";render()}
+  else if(act==="save"){
+    const d=readForm();if(!document.getElementById("f-title").value.trim()){toast("Give the recipe a name first.");return}
+    const replace=a.dataset.as==="replace"&&S.id&&S.recipes.has(S.id);
+    const rec={...d,id:replace?S.id:uid(),created:replace?(S.recipes.get(S.id).created||Date.now()):Date.now()};
+    a.disabled=true;const ok=await saveRecipe(rec);a.disabled=false;
+    if(ok){S.id=rec.id;S.view="detail";S.servings=null;render();window.scrollTo(0,0);toast("Recipe saved")}
+  }
+});
+
+/* ---------- start ---------- */
+render();
+(async()=>{
+  if(window.claude&&claude.use){try{db=await claude.use("db")}catch(e){db=null}}
+  if(db){
+    db.collection("recipes").onSnapshot(snap=>{
+      S.recipes=new Map(snap.docs.map(d=>[d.id,{...d.data(),id:d.id}]));S.loaded=true;
+      if(S.view==="list")renderList();else if(S.view==="detail")render();
+    },()=>{toast("Your recipes stopped syncing. Reload the page.")});
+  }else{
+    let bundled=[];
+    try{bundled=await loadBundled()}catch(e){toast("Couldn't load recipes. Check your connection and reload.")}
+    applyBox(bundled);S.loaded=true;if(S.view==="list")renderList();
+  }
+})();
+(async()=>{
+  if(!(window.claude&&claude.use))return;
+  try{sample=await claude.use("sample");if(sample){const l=await sample.limits().catch(()=>null);imgOK=!!(l&&l.images)}}catch(e){sample=null}
+  if(S.view==="add"||S.view==="detail")render();
+})();
+if("serviceWorker" in navigator){
+  let reloaded=false;
+  const hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(!hadController||reloaded)return;
+    reloaded=true;location.reload();
+  });
+  navigator.serviceWorker.register("sw.js",{scope:"./",updateViaCache:"none"}).catch(()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 45,
+      "item": "Grey Goose La Poire (pear vodka)",
+      "qty": 1.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "amaretto (Five Rocks or any)",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "pear brandy",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 22,
+      "item": "fresh lemon juice",
+      "qty": 0.75,
+      "unit": "oz"
+    },
+    {
+      "grams": null,
+      "item": "blackstrap bitters",
+      "qty": 2,
+      "unit": "dashes"
+    }
+  ],
+  "notes": "Too tart? Add 0.25 oz (8 ml) simple syrup.\nGram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Add everything to a shaker with ice and shake hard for about 15 seconds.",
+    "Double strain into a chilled coupe.",
+    "Garnish with a thin pear slice."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "vodka"
+  ],
+  "title": "Pearanoia",
+  "updated": 1791504000000
+}

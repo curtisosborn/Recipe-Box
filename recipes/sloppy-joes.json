@@ -1,0 +1,92 @@
+{
+  "created": 1796774400000,
+  "ingredients": [
+    {
+      "grams": 680,
+      "item": "ground beef",
+      "qty": 1.5,
+      "unit": "lb"
+    },
+    {
+      "grams": 110,
+      "item": "medium onion, chopped",
+      "qty": 1,
+      "unit": ""
+    },
+    {
+      "grams": 170,
+      "item": "tomato paste (one small can)",
+      "qty": 6,
+      "unit": "oz"
+    },
+    {
+      "grams": 180,
+      "item": "water",
+      "qty": 0.75,
+      "unit": "cup"
+    },
+    {
+      "grams": 9,
+      "item": "salt",
+      "qty": 1.5,
+      "unit": "tsp"
+    },
+    {
+      "grams": 2,
+      "item": "black pepper",
+      "qty": 0.75,
+      "unit": "tsp"
+    },
+    {
+      "grams": 3,
+      "item": "paprika",
+      "qty": 1.5,
+      "unit": "tsp"
+    },
+    {
+      "grams": 4,
+      "item": "chili powder",
+      "qty": 1.5,
+      "unit": "tsp"
+    },
+    {
+      "grams": null,
+      "item": "garlic powder",
+      "qty": 0.125,
+      "unit": "tsp"
+    },
+    {
+      "grams": 81,
+      "item": "brown sugar, packed",
+      "qty": 0.375,
+      "unit": "cup"
+    },
+    {
+      "grams": 23,
+      "item": "lemon juice",
+      "qty": 1.5,
+      "unit": "tbsp"
+    },
+    {
+      "grams": 23,
+      "item": "mustard",
+      "qty": 1.5,
+      "unit": "tbsp"
+    }
+  ],
+  "notes": "Scaled from a family recipe that used 4 lbs ground beef. This batch uses 1.5 lbs and serves about 6. The brown sugar is ¼ cup plus 2 tablespoons. Garlic powder is a pinch (a scant ⅛ teaspoon).",
+  "servings": 6,
+  "source": "Family recipe",
+  "steps": [
+    "Brown the ground beef with the onion in a skillet, then drain off the excess grease.",
+    "Add the tomato paste, water, salt, pepper, paprika, chili powder and garlic powder. Simmer 20 minutes.",
+    "Stir in the brown sugar, lemon juice and mustard. Simmer 5 minutes longer."
+  ],
+  "tags": [
+    "dinner",
+    "beef",
+    "sandwich"
+  ],
+  "title": "Sloppy Joes",
+  "updated": 1796774400000
+}

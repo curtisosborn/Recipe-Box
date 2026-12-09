@@ -1,0 +1,45 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 45,
+      "item": "Hell Yeah bourbon",
+      "qty": 1.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "vanilla bean whiskey",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 8,
+      "item": "salted vanilla simple syrup",
+      "qty": 0.25,
+      "unit": "oz"
+    },
+    {
+      "grams": null,
+      "item": "Angostura bitters",
+      "qty": 2,
+      "unit": "dashes"
+    }
+  ],
+  "notes": "Salted vanilla syrup: dissolve ½ cup sugar in ½ cup hot water with ½ tsp vanilla extract (or a split bean) and a pinch of salt.\nAny good bourbon works if you can't find Hell Yeah.\nGram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Add everything to a mixing glass with ice and stir for 30 seconds.",
+    "Strain over a large ice cube in a rocks glass.",
+    "Express an orange peel over the top and drop it in."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "bourbon",
+    "whiskey"
+  ],
+  "title": "Bad to the Bone",
+  "updated": 1791504000000
+}

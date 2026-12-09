@@ -1,0 +1,52 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 45,
+      "item": "violet gin (Empress 1908)",
+      "qty": 1.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "maraschino liqueur (Luxardo)",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 22,
+      "item": "fresh lemon juice",
+      "qty": 0.75,
+      "unit": "oz"
+    },
+    {
+      "grams": 22,
+      "item": "grape juice",
+      "qty": 0.75,
+      "unit": "oz"
+    },
+    {
+      "grams": 30,
+      "item": "egg white",
+      "qty": 1,
+      "unit": ""
+    }
+  ],
+  "notes": "Uses raw egg white; pasteurized egg whites from a carton work the same.\nGram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Shake everything without ice for 15 seconds to foam the egg white.",
+    "Add ice and shake hard again.",
+    "Double strain into a chilled coupe.",
+    "Garnish with a skewered grape."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "gin",
+    "egg white"
+  ],
+  "title": "It Reeks of Children",
+  "updated": 1791504000000
+}

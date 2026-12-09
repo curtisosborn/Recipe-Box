@@ -1,0 +1,55 @@
+{
+  "created": 1790380800000,
+  "ingredients": [
+    {
+      "grams": 125,
+      "item": "all-purpose flour",
+      "qty": 1,
+      "unit": "cup"
+    },
+    {
+      "grams": 100,
+      "item": "large eggs",
+      "qty": 2,
+      "unit": ""
+    },
+    {
+      "grams": 120,
+      "item": "milk",
+      "qty": 0.5,
+      "unit": "cup"
+    },
+    {
+      "grams": 120,
+      "item": "water",
+      "qty": 0.5,
+      "unit": "cup"
+    },
+    {
+      "grams": 1.5,
+      "item": "salt",
+      "qty": 0.25,
+      "unit": "tsp"
+    },
+    {
+      "grams": 28,
+      "item": "butter, melted",
+      "qty": 2,
+      "unit": "tbsp"
+    }
+  ],
+  "notes": "Prep 10 min, cook 20 min.",
+  "servings": 4,
+  "source": "Allrecipes, allrecipes.com/recipe/16383/basic-crepes",
+  "steps": [
+    "In a large bowl, whisk together the flour and eggs. Gradually add the milk and water, stirring to combine. Add the salt and butter and beat until smooth.",
+    "Heat a lightly oiled griddle or frying pan over medium-high heat. Pour about ¼ cup of batter per crepe and tilt the pan in a circular motion so the batter coats the surface evenly.",
+    "Cook about 2 minutes, until the bottom is light brown. Loosen with a spatula, flip, and cook the other side. Serve hot."
+  ],
+  "tags": [
+    "breakfast",
+    "dessert"
+  ],
+  "title": "Basic Crepes",
+  "updated": 1790380800000
+}

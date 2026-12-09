@@ -1,0 +1,56 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 45,
+      "item": "mezcal",
+      "qty": 1.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "Italicus (bergamot liqueur)",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "rosemary simple syrup",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 22,
+      "item": "fresh lime juice",
+      "qty": 0.75,
+      "unit": "oz"
+    },
+    {
+      "grams": null,
+      "item": "aromatic bitters (Angostura)",
+      "qty": 2,
+      "unit": "dashes"
+    },
+    {
+      "grams": null,
+      "item": "rosemary sprig",
+      "qty": 1,
+      "unit": ""
+    }
+  ],
+  "notes": "Rosemary syrup: simmer ½ cup sugar, ½ cup water and 2 rosemary sprigs 5 minutes, steep 20 minutes, strain.\nGram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Add everything to a shaker with ice and shake hard for about 15 seconds.",
+    "Strain over a large ice cube in a rocks glass.",
+    "Briefly torch or flame the rosemary sprig until it smokes, then set it on the glass."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "mezcal"
+  ],
+  "title": "Hocus Smoke-us",
+  "updated": 1791504000000
+}

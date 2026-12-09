@@ -1,0 +1,57 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 45,
+      "item": "Grey Goose Le Fruit Berry Rouge",
+      "qty": 1.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "Licor 43",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": null,
+      "item": "strawberries, hulled",
+      "qty": 3,
+      "unit": ""
+    },
+    {
+      "grams": null,
+      "item": "blueberries",
+      "qty": 10,
+      "unit": ""
+    },
+    {
+      "grams": null,
+      "item": "ground cinnamon",
+      "qty": 1,
+      "unit": "pinch"
+    },
+    {
+      "grams": 30,
+      "item": "soft whipped cream",
+      "qty": 1,
+      "unit": "oz"
+    }
+  ],
+  "notes": "Gram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Muddle the strawberries and blueberries in a shaker.",
+    "Add the vodka, Licor 43, cinnamon and ice and shake hard.",
+    "Double strain into a chilled coupe.",
+    "Float the soft whip on top and dust with a little more cinnamon."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "vodka"
+  ],
+  "title": "Berried Alive",
+  "updated": 1791504000000
+}

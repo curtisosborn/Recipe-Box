@@ -1,0 +1,52 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 150,
+      "item": "hot chocolate",
+      "qty": 5,
+      "unit": "oz"
+    },
+    {
+      "grams": 22,
+      "item": "white chocolate liqueur (Godiva)",
+      "qty": 0.75,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "toasted marshmallow syrup",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 30,
+      "item": "vodka",
+      "qty": 1,
+      "unit": "oz"
+    },
+    {
+      "grams": null,
+      "item": "whipped cream, for topping",
+      "qty": 1,
+      "unit": ""
+    }
+  ],
+  "notes": "Gram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Make the hot chocolate and pour it into a warm mug.",
+    "Stir in the vodka, white chocolate liqueur and marshmallow syrup.",
+    "Top with whipped cream (and a toasted marshmallow if you have one)."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "vodka",
+    "hot",
+    "chocolate"
+  ],
+  "title": "Dead End",
+  "updated": 1791504000000
+}

@@ -1,0 +1,71 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 22,
+      "item": "Twizzlers: cherry vodka",
+      "qty": 0.75,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "Twizzlers: strawberry liqueur",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 8,
+      "item": "Twizzlers: fresh lemon juice",
+      "qty": 0.25,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "Hot Tamales: vodka",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "Hot Tamales: cinnamon liqueur (Fireball or Goldschläger)",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 8,
+      "item": "Hot Tamales: chile liqueur (Ancho Reyes)",
+      "qty": 0.25,
+      "unit": "oz"
+    },
+    {
+      "grams": 22,
+      "item": "Reese's: Skrewball peanut butter whiskey",
+      "qty": 0.75,
+      "unit": "oz"
+    },
+    {
+      "grams": 22,
+      "item": "Reese's: Baileys Chocolate",
+      "qty": 0.75,
+      "unit": "oz"
+    }
+  ],
+  "notes": "Three 1.5 oz shots (about 4.5 oz total).\nGram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Twizzlers: shake the cherry vodka, strawberry liqueur and lemon with ice and strain into a shot glass.",
+    "Hot Tamales: shake the vodka, cinnamon liqueur and chile liqueur with ice and strain into a shot glass.",
+    "Reese's: shake the Skrewball and chocolate Baileys with ice and strain into a shot glass.",
+    "Serve the three side by side and drink in that order: fruity, spicy, then dessert."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "vodka",
+    "whiskey",
+    "shots"
+  ],
+  "title": "Halloween Candy Flight",
+  "updated": 1791504000000
+}

@@ -1,0 +1,58 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 45,
+      "item": "Buffalo Trace bourbon",
+      "qty": 1.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "Amaro Nonino",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "Aperol",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 8,
+      "item": "blood orange liqueur",
+      "qty": 0.25,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "fresh lemon juice",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "chai syrup",
+      "qty": 0.5,
+      "unit": "oz"
+    }
+  ],
+  "notes": "Chai syrup: steep 2 chai tea bags in ½ cup hot water 5 minutes, remove, stir in ½ cup sugar.\nGram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Add everything to a shaker with ice and shake hard for about 15 seconds.",
+    "Strain over a large ice cube in a rocks glass.",
+    "Garnish with an orange peel."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "bourbon",
+    "whiskey",
+    "amaro"
+  ],
+  "title": "Killer Instincts",
+  "updated": 1791504000000
+}

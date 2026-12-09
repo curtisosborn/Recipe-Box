@@ -1,0 +1,63 @@
+{
+  "created": 1792972800000,
+  "ingredients": [
+    {
+      "grams": 113,
+      "item": "salted butter",
+      "qty": 0.5,
+      "unit": "cup"
+    },
+    {
+      "grams": 350,
+      "item": "granulated sugar",
+      "qty": 1.75,
+      "unit": "cups"
+    },
+    {
+      "grams": 32,
+      "item": "unsweetened cocoa powder",
+      "qty": 0.333,
+      "unit": "cup"
+    },
+    {
+      "grams": 120,
+      "item": "milk",
+      "qty": 0.5,
+      "unit": "cup"
+    },
+    {
+      "grams": 4,
+      "item": "vanilla extract",
+      "qty": 1,
+      "unit": "tsp"
+    },
+    {
+      "grams": 160,
+      "item": "creamy peanut butter",
+      "qty": 0.667,
+      "unit": "cup"
+    },
+    {
+      "grams": 275,
+      "item": "quick oats (not old-fashioned)",
+      "qty": 3,
+      "unit": "cups"
+    }
+  ],
+  "notes": "Prep 5 min, cook 8 min. Use quick oats; old-fashioned oats stay too chewy.\nThe boil time matters: too short and they won't set, too long and they turn dry and crumbly.",
+  "servings": 29,
+  "source": "Cooking Classy, cookingclassy.com",
+  "steps": [
+    "Line a couple of baking sheets with parchment or wax paper.",
+    "In a medium saucepan over medium heat, combine the butter, sugar, cocoa and milk. Stir until the butter melts and everything is smooth.",
+    "Bring to a full rolling boil, then let it boil 1 minute 15 seconds without stirring.",
+    "Remove from heat. Stir in the peanut butter and vanilla until smooth, then stir in the oats.",
+    "Drop by heaping tablespoons onto the lined sheets and let set about 30 minutes, until firm."
+  ],
+  "tags": [
+    "dessert",
+    "cookies"
+  ],
+  "title": "No Bake Cookies",
+  "updated": 1792976520000
+}

@@ -1,0 +1,105 @@
+{
+  "created": 1790555180000,
+  "ingredients": [
+    {
+      "grams": 165,
+      "item": "canola oil",
+      "qty": 0.75,
+      "unit": "cup"
+    },
+    {
+      "grams": 200,
+      "item": "sugar",
+      "qty": 1,
+      "unit": "cup"
+    },
+    {
+      "grams": 215,
+      "item": "brown sugar, firmly packed",
+      "qty": 1,
+      "unit": "cup"
+    },
+    {
+      "grams": 60,
+      "item": "water",
+      "qty": 4,
+      "unit": "tbsp"
+    },
+    {
+      "grams": 14,
+      "item": "flax seed meal",
+      "qty": 2,
+      "unit": "tbsp"
+    },
+    {
+      "grams": 100,
+      "item": "large eggs",
+      "qty": 2,
+      "unit": ""
+    },
+    {
+      "grams": 4,
+      "item": "vanilla",
+      "qty": 1,
+      "unit": "tsp"
+    },
+    {
+      "grams": 250,
+      "item": "all-purpose flour",
+      "qty": 2,
+      "unit": "cups"
+    },
+    {
+      "grams": 6,
+      "item": "baking soda",
+      "qty": 1,
+      "unit": "tsp"
+    },
+    {
+      "grams": 6,
+      "item": "salt",
+      "qty": 1,
+      "unit": "tsp"
+    },
+    {
+      "grams": 270,
+      "item": "oats",
+      "qty": 3,
+      "unit": "cups"
+    },
+    {
+      "grams": 170,
+      "item": "chocolate chips",
+      "qty": 1,
+      "unit": "cup"
+    },
+    {
+      "grams": 24,
+      "item": "brewer's yeast (not active yeast)",
+      "qty": 3,
+      "unit": "tbsp"
+    }
+  ],
+  "notes": "Makes 15 large (4 oz) or 30 small (2 oz) cookies. Per large cookie (or 2 small): 382 kcal, 53 g carbs, 2 g fiber, 6 g protein, 17 g fat, 3 g saturated fat, 256 mg sodium.\nDo not substitute active yeast for the brewer's yeast.\nGram weights are estimates converted from the card's cup measures.",
+  "servings": 15,
+  "source": "Recipe card (MC1973-79rev1022)",
+  "steps": [
+    "Heat the oven to 350°F.",
+    "Mix the flax seed meal and water and let it sit 3 to 5 minutes.",
+    "Mix the canola oil, sugar and brown sugar well.",
+    "Add the eggs and mix well.",
+    "Add the flax mixture and vanilla; beat well.",
+    "Sift together the flour, brewer's yeast, baking soda and salt.",
+    "Add the dry ingredients to the oil and sugar mixture.",
+    "Stir in the oats and chocolate chips.",
+    "Scoop the dough onto a baking sheet.",
+    "Bake 12 minutes. Let set a couple of minutes, then remove from the tray."
+  ],
+  "tags": [
+    "dessert",
+    "cookies",
+    "snack"
+  ],
+  "title": "High Energy Cookies",
+  "updated": 1790555180000
+}

@@ -1,0 +1,45 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 45,
+      "item": "raspberry vodka",
+      "qty": 1.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 22,
+      "item": "Koval cranberry liqueur",
+      "qty": 0.75,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "Vikre amaro",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "fresh lime juice",
+      "qty": 0.5,
+      "unit": "oz"
+    }
+  ],
+  "notes": "Gram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Add everything to a shaker with ice and shake hard for about 15 seconds.",
+    "Strain into a chilled coupe.",
+    "Garnish with a few raspberries."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "vodka",
+    "amaro"
+  ],
+  "title": "The Ghoul Next Door",
+  "updated": 1791504000000
+}

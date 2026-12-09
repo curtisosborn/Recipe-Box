@@ -1,0 +1,51 @@
+{
+  "created": 1791504000000,
+  "ingredients": [
+    {
+      "grams": 45,
+      "item": "caramel vodka",
+      "qty": 1.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 30,
+      "item": "apple juice",
+      "qty": 1,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "Granny Smith apple syrup",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 15,
+      "item": "fresh lemon juice",
+      "qty": 0.5,
+      "unit": "oz"
+    },
+    {
+      "grams": 60,
+      "item": "prosecco, chilled",
+      "qty": 2,
+      "unit": "oz"
+    }
+  ],
+  "notes": "Apple syrup: simmer 1 cup sugar, 1 cup water and 1 chopped Granny Smith 10 minutes, cool and strain. Or use a store-bought green apple syrup.\nGram amounts are milliliters (1 oz ≈ 30 ml). Switch to oz if you're using a jigger.",
+  "servings": 1,
+  "source": "Pour Cocktail Bar & Bites, Liquid Graveyard menu (Oct 2026). Proportions are home estimates.",
+  "steps": [
+    "Shake the vodka, apple juice, apple syrup and lemon with ice.",
+    "Strain into a chilled coupe or flute.",
+    "Top with the prosecco and garnish with a thin green apple slice."
+  ],
+  "tags": [
+    "cocktail",
+    "halloween",
+    "vodka",
+    "sparkling"
+  ],
+  "title": "Oogie Boogie",
+  "updated": 1791504000000
+}
