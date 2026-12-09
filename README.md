@@ -4,6 +4,8 @@ Family recipes, as a website and a home-screen app.
 
 **Site:** https://curtisosborn.github.io/Recipe-Box/
 
+GitHub Pages still needs one switch: open Settings → Pages, choose **Deploy from a branch**, then **main** and **/ (root)**, and save. The link starts working a minute or two later.
+
 On an iPhone, open that link in Safari, tap Share, then **Add to Home Screen**. It opens full screen, and after the first visit it still opens offline. The next time you open it online, new recipes show up on their own. Leave the home-screen icon in place.
 
 ## Add a recipe
