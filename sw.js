@@ -1,7 +1,7 @@
 /* Recipe Box
    Network-first: an online visit stores fresh files and shows them immediately.
    Offline visits use the last copy. Bump CACHE to drop every stored copy at once. */
-const CACHE = "recipe-box-v1";
+const CACHE = "recipe-box-v2";
 
 const SHELL = [
   "./index.html",

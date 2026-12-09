@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1F4AA8">
-<meta name="theme-color" content="#0F1522" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FF7A6B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,135 +15,144 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Zilla+Slab:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#E8EDF4;--card:#FFFFFF;--ink:#1A2233;--muted:#586377;--blue:#1F4AA8;--blue-ink:#FFFFFF;
-  --rule:#C9D6EE;--margin:#D9483F;--chip:#DCE5F4;--line:#D3DAE6;--field:#F6F8FC;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0F1522;--card:#18213A;--ink:#E9EEF7;--muted:#9CA8BE;--blue:#86A8F2;--blue-ink:#0F1522;
-  --rule:#2C3B60;--margin:#E36C63;--chip:#243154;--line:#2A3552;--field:#131B30;color-scheme:dark;}}
-:root[data-theme="dark"]{
-  --bg:#0F1522;--card:#18213A;--ink:#E9EEF7;--muted:#9CA8BE;--blue:#86A8F2;--blue-ink:#0F1522;
-  --rule:#2C3B60;--margin:#E36C63;--chip:#243154;--line:#2A3552;--field:#131B30;color-scheme:dark;}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
-h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;font-weight:700;line-height:1.15;margin:0}
-button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.wrap{max-width:720px;margin:0 auto;padding:16px 16px 120px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 16px}
-.top h1{font-size:2rem;letter-spacing:-.01em}
-.btn{border:2px solid var(--blue);background:var(--blue);color:var(--blue-ink);border-radius:10px;padding:9px 16px;font-weight:700;line-height:1.2}
-.btn.ghost{background:transparent;color:var(--blue)}
-.btn.quiet{border-color:transparent;background:transparent;color:var(--blue);padding:9px 10px}
-.btn.danger{border-color:var(--margin);background:transparent;color:var(--margin)}
-.btn:disabled{opacity:.5;cursor:default}
-.search{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
-.chip{flex:none;border:0;background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 13px;font-size:.9rem}
-.chip[aria-pressed="true"]{background:var(--blue);color:var(--blue-ink)}
-.list{background:var(--card);border-radius:6px;margin-top:12px;overflow:hidden}
-.row{display:block;width:100%;text-align:left;border:0;background:none;padding:14px 16px;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.row h2{font-size:1.25rem;font-weight:500}
-.row .meta{color:var(--muted);font-size:.9rem;margin-top:2px}
-.empty{background:var(--card);border-radius:6px;padding:28px 20px;margin-top:12px}
-.empty h2{font-size:1.4rem;margin-bottom:6px}
-.empty p{margin:0 0 16px;color:var(--muted)}
-.muted{color:var(--muted)}
-
-/* index card */
-.cardx{position:relative;background:var(--card);border-radius:4px;padding:22px 18px 22px 58px;border-top:6px solid var(--blue)}
-.cardx::before{content:"";position:absolute;top:0;bottom:0;left:42px;width:2px;background:var(--margin);opacity:.75}
-.cardx h1{font-size:1.9rem;margin-bottom:6px}
-.cardx .src{color:var(--muted);font-size:.9rem}
-.controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:16px 0 6px}
-.stepper{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:10px;overflow:hidden}
-.stepper button{border:0;background:var(--field);width:40px;height:38px;font-size:1.2rem;font-weight:700;color:var(--blue)}
-.stepper span{min-width:108px;text-align:center;padding:0 6px;font-weight:700}
-.seg{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
-.seg button{border:0;background:var(--field);padding:7px 12px;font-size:.92rem}
-.seg button[aria-pressed="true"]{background:var(--blue);color:var(--blue-ink);font-weight:700}
-.cardx h3{font-size:1.2rem;margin:22px 0 4px;color:var(--blue)}
-.ing{list-style:none;margin:0;padding:0}
-.ing li{border-bottom:1px solid var(--rule);padding:7px 0;display:flex;gap:10px}
-.ing .amt{font-weight:700;min-width:5.2em;flex:none}
-.steps{margin:0;padding-left:1.4em}
-.steps li{padding:6px 0 8px}
-.done{text-decoration:line-through;opacity:.45}
-.tmr{display:inline-block;margin:6px 6px 0 0;border:0;border-radius:999px;background:var(--chip);padding:3px 11px;font-size:.88rem;font-weight:700;color:var(--blue)}
-.notes{white-space:pre-wrap;margin:0}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.back{margin:4px 0 12px -10px}
-.panel{background:var(--card);border-radius:6px;padding:18px;margin-top:16px}
-.panel h2{font-size:1.3rem;margin-bottom:8px}
-label{display:block;font-weight:700;margin:14px 0 6px}
-label small{font-weight:400;color:var(--muted)}
-.field{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--field)}
-textarea.field{min-height:120px;resize:vertical;line-height:1.5}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.status{margin-top:12px;color:var(--muted)}
-.err{color:var(--margin)}
-.photo{display:block;border:2px dashed var(--rule);border-radius:10px;padding:26px 16px;text-align:center;background:var(--field);font-weight:700;color:var(--blue)}
-.photo input{display:block;margin:10px auto 0;font-weight:400;color:var(--ink);max-width:100%}
-
-/* dough calculator */
-.tools{margin-top:12px}
+:root{--bg:#FFF6EC;--ink:#2D2350;--muted:#7C73A0;--coral:#FF7A6B;--sun:#FFC93C;--mint:#4FD1A5;--sky:#62BDFF;--lilac:#A98BFF;--pink:#FF9EC7;--orange:#FF9A3D;--white:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.45 Nunito,system-ui,sans-serif}
+h1,h2,h3,.f{font-family:Fredoka,system-ui,sans-serif;margin:0;font-weight:600;line-height:1.1}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+#app{max-width:430px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:130px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 20px 0;gap:12px}
+.hi small{display:block;font-weight:800;color:var(--coral);font-size:.9rem}
+.hi h1{font-size:2rem;font-weight:700}
+.top-actions{display:flex;align-items:center;gap:8px}
+.gear{width:42px;height:42px;border-radius:16px;background:#fff;box-shadow:0 4px 0 #F3E3D0;font-size:1.15rem}
+.plus{width:52px;height:52px;border-radius:20px;background:var(--ink);color:#fff;font:600 2rem/1 Fredoka,system-ui,sans-serif;transform:rotate(6deg);box-shadow:0 5px 0 rgba(45,35,80,.25)}
+.search{margin:16px 20px 0;display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:13px 18px;box-shadow:0 5px 0 #F3E3D0;color:var(--muted);font-weight:700}
+.search input{border:0;outline:none;flex:1;background:transparent;font:700 1rem Nunito,system-ui,sans-serif;color:var(--ink);min-width:0}
+.search input::placeholder{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 20px 0}
+.tile{border-radius:26px;padding:14px 16px;text-align:left;color:var(--ink);position:relative;overflow:hidden;min-height:96px;box-shadow:0 5px 0 rgba(45,35,80,.14)}
+.tile[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.tile .e{font-size:2.3rem;line-height:1}
+.tile b{display:block;font:600 1.12rem Fredoka,system-ui,sans-serif;margin-top:6px}
+.tile small{font-weight:800;opacity:.65;font-size:.8rem}
+.tile .big{position:absolute;right:-8px;bottom:-14px;font-size:4.4rem;opacity:.28;transform:rotate(-12deg)}
+.chips{display:flex;gap:8px;overflow:auto;padding:14px 20px 0;scrollbar-width:none}
+.chip{flex:none;background:#fff;border-radius:999px;padding:7px 13px;font:800 .82rem Nunito,system-ui,sans-serif;box-shadow:0 3px 0 #F3E3D0;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.dough{margin:14px 20px 0;display:flex;gap:12px;align-items:center;background:var(--sky);border-radius:24px;padding:12px 16px;box-shadow:0 5px 0 rgba(45,35,80,.14);width:calc(100% - 40px);text-align:left;color:var(--ink)}
+.dough .e{font-size:2rem}.dough b{font:600 1.05rem Fredoka,system-ui,sans-serif;display:block}.dough small{font-weight:700;opacity:.7;font-size:.8rem}
+.sec{display:flex;justify-content:space-between;align-items:baseline;padding:22px 22px 10px}
+.sec h2{font-size:1.45rem}
+.sec button{font-weight:800;color:var(--coral);font-size:.9rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px}
+.rt{border-radius:26px;padding:14px;text-align:left;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 0 rgba(45,35,80,.14);color:var(--ink)}
+.rt .e{font-size:2.8rem;line-height:1;display:block}
+.rt h3{font-size:1.1rem}.rt small{font-weight:800;opacity:.65;font-size:.78rem;display:block;margin-top:4px}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));display:flex;gap:4px;background:var(--ink);border-radius:30px;padding:8px;z-index:5;box-shadow:0 10px 24px rgba(45,35,80,.35)}
+.nav button{color:#CFC6F2;font:600 .85rem Fredoka,system-ui,sans-serif;padding:10px 14px;border-radius:22px;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.nav .on{background:var(--sun);color:var(--ink)}
+.hero{padding:16px 20px 56px;border-radius:0 0 40px 40px;position:relative;overflow:hidden;color:#fff}
+.hero.short{padding-bottom:28px}
+.hero.short h1{margin-top:22px}
+.hero .bk{width:44px;height:44px;border-radius:16px;background:rgba(255,255,255,.35);color:#fff;font:600 1.6rem/1 Fredoka,system-ui,sans-serif}
+.hero .bk.ink{background:#fff;color:var(--ink)}
+.hero .em{position:absolute;right:8px;top:16px;font-size:6.4rem;line-height:1;transform:rotate(8deg);filter:drop-shadow(0 8px 0 rgba(0,0,0,.08))}
+.hero-img{position:absolute;right:16px;top:28px;width:112px;height:112px;object-fit:cover;border-radius:28px;transform:rotate(8deg);box-shadow:0 8px 0 rgba(0,0,0,.1);background:#fff}
+.hero h1{font-size:2.45rem;font-weight:700;margin-top:36px;max-width:220px}
+.hero p{margin:8px 0 0;font-weight:800;opacity:.9;max-width:220px;word-break:break-word}
+.sheet{margin-top:-28px;padding:0 18px 24px;position:relative}
+.stats{display:flex;gap:10px}
+.stat{flex:1;background:#fff;border-radius:20px;padding:10px 8px;text-align:center;box-shadow:0 5px 0 #F3E3D0}
+.stat b{display:block;font:700 1.35rem Fredoka,system-ui,sans-serif}.stat small{font-weight:800;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+.ctl{display:flex;align-items:center;gap:10px;margin:16px 0 4px;flex-wrap:wrap}
+.stepper{display:flex;align-items:center;gap:4px;background:var(--ink);color:#fff;border-radius:999px;padding:4px}
+.stepper button{width:38px;height:38px;border-radius:50%;background:var(--sun);color:var(--ink);font:700 1.4rem/1 Fredoka,system-ui,sans-serif}
+.stepper span{padding:0 10px;font:600 .95rem Fredoka,system-ui,sans-serif;white-space:nowrap}
+.seg{margin-left:auto;display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:0 4px 0 #F3E3D0}
+.seg button{padding:8px 12px;border-radius:999px;font:600 .8rem Fredoka,system-ui,sans-serif;color:var(--muted);white-space:nowrap}
+.seg button.on,.seg button[aria-pressed="true"]{background:var(--mint);color:var(--ink)}
+.h{font-size:1.5rem;margin:22px 4px 10px;display:flex;gap:8px;align-items:center}
+.ing{display:grid;gap:8px}
+.ir{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 14px;box-shadow:0 4px 0 #F3E3D0;width:100%;text-align:left}
+.ck{flex:none;width:28px;height:28px;border-radius:50%;border:3px solid #E5D9F7;display:grid;place-items:center;color:var(--ink);font-weight:800}
+.ck.on{background:var(--mint);border-color:var(--mint)}
+.ir .a{font:600 1rem Fredoka,system-ui,sans-serif;background:#FFE9A8;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ir .t{font-weight:700}
+.ir.done .t{opacity:.45;text-decoration:line-through}
+.st{display:flex;gap:14px;background:#fff;border-radius:22px;padding:14px;margin-bottom:10px;box-shadow:0 5px 0 #F3E3D0}
+.st .n{flex:none;width:38px;height:38px;border-radius:14px;color:#fff;font:700 1.2rem Fredoka,system-ui,sans-serif;display:grid;place-items:center}
+.st.done .body{opacity:.45;text-decoration:line-through}
+.tmr{display:inline-flex;gap:6px;margin:8px 6px 0 0;padding:6px 14px;background:var(--pink);border-radius:999px;font:600 .85rem Fredoka,system-ui,sans-serif;color:var(--ink)}
+.note{background:var(--lilac);color:#fff;border-radius:24px 24px 24px 6px;padding:16px 18px;font-weight:700;white-space:pre-wrap}
+.act{display:flex;gap:10px;margin-top:16px}
+.act button{flex:1;padding:12px;border-radius:18px;background:#fff;font:600 1rem Fredoka,system-ui,sans-serif;box-shadow:0 4px 0 #F3E3D0}
+.act .del{color:var(--coral)}
+.cook{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;width:min(394px,calc(100% - 36px))}
+.cook button{width:100%;padding:16px;border-radius:26px;background:var(--ink);color:#fff;font:600 1.2rem Fredoka,system-ui,sans-serif;box-shadow:0 7px 0 #1A1236}
+.page{padding:18px 20px 0}
+.page h1{font-size:2rem;font-weight:700}
+.back{margin:0 0 12px -6px;color:var(--coral);font:700 1rem Fredoka,system-ui,sans-serif}
+.choice{display:block;width:100%;text-align:left;background:#fff;border-radius:22px;padding:16px;margin-top:12px;box-shadow:0 5px 0 #F3E3D0}
+.choice b{display:block;font:600 1.15rem Fredoka,system-ui,sans-serif}
+.choice small{display:block;margin-top:4px;color:var(--muted);font-weight:800}
+.gentle{color:var(--muted);font-weight:800;margin:8px 0 0}
+label.lbl{display:block;font:600 1rem Fredoka,system-ui,sans-serif;margin:16px 0 6px}
+.field{width:100%;padding:12px 14px;border:0;border-radius:16px;background:#fff;box-shadow:0 4px 0 #F3E3D0;font:700 1rem Nunito,system-ui,sans-serif}
+textarea.field{min-height:120px;resize:vertical;line-height:1.45}
+.btn{display:inline-block;background:var(--ink);color:#fff;border-radius:18px;padding:12px 16px;font:600 1rem Fredoka,system-ui,sans-serif;box-shadow:0 4px 0 #1A1236}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 #F3E3D0}
+.btn.wide{width:100%;margin-top:14px}
+.btn:disabled{opacity:.55}
+.status{margin-top:12px;font-weight:800;color:var(--muted)}
+.status.err{color:var(--coral)}
+.help{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 4px 0 #F3E3D0;font-weight:700}
+.help ol{margin:8px 0 0;padding-left:1.2em}
+.help a{color:var(--coral);font-weight:800}
 .opt{margin-top:14px}
-.opt .lbl{display:block;font-weight:700;margin-bottom:6px}
-.opt .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:20px 0 4px}
-.stat{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.stat b{display:block;font-family:"Zilla Slab",Georgia,serif;font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
-.stat small{color:var(--muted);font-size:.85rem}
+.opt .lbl{margin-bottom:8px}
+.row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 5px 0 #F3E3D0;margin-top:12px}
 .dt{width:100%;border-collapse:collapse}
-.dt th,.dt td{padding:7px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
-.dt th{font-weight:400;font-size:.85rem;color:var(--muted)}
-.dt .n{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
-.dt td.n:first-of-type{font-weight:700}
-.dt small{display:block;color:var(--muted);font-size:.85rem}
-
-/* cook mode */
-body.cooking{font-size:21px}
-body.cooking .cardx h1{font-size:2.2rem}
-body.cooking .ing li,body.cooking .steps li{cursor:pointer}
-
-/* timers + toast */
-#timers{position:fixed;left:0;right:0;bottom:0;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;z-index:10}
-.timer{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px 10px 16px;max-width:420px;width:100%}
-.timer b{font-size:1.3rem;font-variant-numeric:tabular-nums}
-.timer span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.timer button{border:0;background:transparent;color:inherit;font-weight:700;padding:6px}
-.timer.ring{background:var(--margin);color:#fff}
-#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;max-width:90vw;z-index:20;display:none}
-@media (max-width:420px){.cardx{padding-left:46px}.cardx::before{left:32px}.two{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:no-preference){.panel,.cardx{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}}}
+.dt td{padding:8px 0;border-bottom:1px solid #F3E3D0;vertical-align:top}
+.dt .n{text-align:right;font-weight:800;white-space:nowrap;padding-left:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.empty{margin:18px 20px;background:#fff;border-radius:22px;padding:20px;box-shadow:0 5px 0 #F3E3D0}
+#timers{position:fixed;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));padding:0 12px;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;z-index:12}
+.timer{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:16px;padding:10px 12px 10px 16px;max-width:420px;width:min(420px,calc(100% - 8px))}
+.timer b{font:700 1.2rem Fredoka,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.timer span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+.timer button{color:#fff;font-weight:800;padding:6px}
+.timer.ring{background:var(--coral)}
+#toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:16px;max-width:min(420px,92vw);z-index:30;display:none;font-weight:800;text-align:center}
+body.cooking{font-size:18px}
+body.cooking .hero h1{font-size:2.7rem}
+.hint{color:var(--muted);font-weight:800;margin:8px 4px 0}
+[hidden]{display:none!important}
+@media (max-width:380px){.nav button{padding:10px 10px}.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"><p class="muted">Loading your recipes…</p></div>
+<div id="app"><p class="page">Loading your recipes…</p></div>
 <div id="timers"></div>
 <div id="toast" role="status"></div>
 <script>
 (function(){
 "use strict";
 const $app=document.getElementById("app");
-const S={recipes:new Map(),loaded:false,view:"list",id:null,q:"",tag:"",servings:null,grams:true,cook:false,
-  checked:new Set(),draft:null,editMode:"new",addTab:"photo",pasteText:"",busy:false,status:"",adjustText:"",timers:[]};
+const GH_OWNER="curtisosborn", GH_REPO="Recipe-Box", GH_API="https://api.github.com/repos/"+GH_OWNER+"/"+GH_REPO;
+const S={recipes:new Map(),loaded:false,view:"list",id:null,q:"",tag:"",showAll:false,servings:null,grams:true,cook:false,
+  checked:new Set(),draft:null,editMode:"new",pasteText:"",importUrl:"",busy:false,status:"",statusErr:false,adjustText:"",adjustOpen:false,offerPaste:false,timers:[]};
 let db=null,sample=null,imgOK=false,wakeLock=null;
 try{S.grams=localStorage.getItem("rb-grams")!=="0"}catch(e){}
 
-/* ---------- helpers ---------- */
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",3200)}
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",4200)}
 const UNI={"½":.5,"⅓":1/3,"⅔":2/3,"¼":.25,"¾":.75,"⅛":.125,"⅜":.375,"⅝":.625,"⅞":.875};
 const UNITS=["g","gram","grams","kg","mg","ml","l","liter","liters","litre","cup","cups","c","tbsp","tbs","tablespoon","tablespoons","T","tsp","teaspoon","teaspoons","t","oz","ounce","ounces","fl oz","lb","lbs","pound","pounds","pinch","pinches","dash","dashes","clove","cloves","package","packages","pkg","packet","packets","can","cans","stick","sticks","slice","slices","quart","quarts","qt","pint","pints","pt","gallon","gallons","envelope","envelopes","jar","jars","bunch","sprig","sprigs","handful"];
 const METRIC=new Set(["g","gram","grams","kg","mg","ml","l","liter","liters","litre"]);
@@ -172,7 +180,7 @@ function parseLine(line){
 function fmtFrac(x){
   if(x>=20)return String(Math.round(x));
   if(x>0&&x<.125)return"⅛";
-  const w=Math.floor(x),f=x-w;const opts=[[0,""],[1/8,"⅛"],[1/4,"¼"],[1/3,"⅓"],[3/8,"⅜"],[1/2,"½"],[5/8,"⅝"],[2/3,"⅔"],[3/4,"¾"],[7/8,"⅞"],[1,""]];
+  const w=Math.floor(x+1e-9),f=x-w;const opts=[[0,""],[1/8,"⅛"],[1/4,"¼"],[1/3,"⅓"],[3/8,"⅜"],[1/2,"½"],[5/8,"⅝"],[2/3,"⅔"],[3/4,"¾"],[7/8,"⅞"],[1,""]];
   let best=opts[0];for(const o of opts)if(Math.abs(o[0]-f)<Math.abs(best[0]-f))best=o;
   const whole=best[0]===1?w+1:w;
   if(!best[1])return String(whole||0);return(whole?whole:"")+best[1];
@@ -190,17 +198,49 @@ function normalize(r){
     notes:String(r.notes||""),source:String(r.source||"")};
 }
 const sorted=()=>[...S.recipes.values()].sort((a,b)=>a.title.localeCompare(b.title));
+function slugify(title){const s=String(title||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,60);return s||"recipe"}
+function uniqueId(title){const base=slugify(title);let id=base,n=2;while(S.recipes.has(id))id=base+"-"+(n++);return id}
+
+const CATS=[["dinner","Dinner","#FF8F80","🍽️"],["dessert","Dessert","#FF9EC7","🍪"],["breakfast","Breakfast","#FFD25E","🥞"],["cocktail","Cocktails","#B9A2FF","🍸"]];
+const CC={dinner:"#FF8F80",dessert:"#FF9EC7",breakfast:"#FFD25E",cocktail:"#B9A2FF",other:"#8EE0C0"};
+const CE={dinner:"🍽️",dessert:"🍪",breakfast:"🥞",cocktail:"🍸",other:"🥗"};
+const RE={"sloppy-joes":"🍔","basic-crepes":"🥞","cheesy-runzas":"🥪","no-bake-cookies":"🍪","high-energy-cookies":"🍪","lactation-cookies":"🍪","oogie-boogie":"🍏","grave-mistake":"🪦","ghosted":"👻","oh-my-gourd":"🎃","berried-alive":"🫐","pearanoia":"🍐","skull-island":"💀","hocus-smoke-us":"🔮","scare-tactics":"🕷️"};
+const TC=["#FF7A6B","#4FD1A5","#62BDFF","#FFC93C","#A98BFF"];
+function catOf(r){const tags=r.tags||[];for(const c of ["dinner","dessert","breakfast","cocktail"])if(tags.includes(c))return c;return "other"}
+function emoji(r){
+  if(RE[r.id])return RE[r.id];
+  const blob=((r.title||"")+" "+(r.tags||[]).join(" ")).toLowerCase();
+  const rules=[[/cookie/,"🍪"],[/crepe|pancake/,"🥞"],[/pizza/,"🍕"],[/burger|sloppy/,"🍔"],[/apple/,"🍏"],[/pumpkin|gourd/,"🎃"],[/berr/,"🫐"],[/pear/,"🍐"],[/cocktail|whiskey|bourbon|vodka|gin|rum|tequila|mezcal/,"🍸"],[/bread|runza/,"🥪"],[/chocolate/,"🍫"],[/chicken/,"🍗"],[/soup/,"🥣"],[/salad/,"🥗"],[/pasta|noodle/,"🍝"],[/cake|brownie/,"🍰"],[/pie/,"🥧"],[/shrimp/,"🦐"],[/banana/,"🍌"]];
+  for(const [re,e] of rules)if(re.test(blob))return e;
+  return CE[catOf(r)];
+}
+function heroColor(r){return catOf(r)==="dinner"?"#FF7A6B":CC[catOf(r)]}
+function safeImg(url){return /^https?:\/\//i.test(url||"")?url:""}
+function countTag(tag){return [...S.recipes.values()].filter(r=>(r.tags||[]).includes(tag)).length}
+function stepMinutes(text){
+  let total=0;const re=/(\d+)(?:\s*(?:-|–|to)\s*(\d+))?\s*(hours?|hrs?|minutes?|mins?)\b/gi;let m;
+  while((m=re.exec(text))){const n=+(m[2]||m[1]);const mins=/^h/i.test(m[3])?n*60:n;if(mins>0&&mins<=24*60)total+=mins}
+  return total;
+}
+function timedMinutes(r){
+  const from=(r.steps||[]).reduce((a,s)=>a+stepMinutes(s),0);
+  if(from)return from;
+  return r.totalMinutes||((r.prepMinutes||0)+(r.cookMinutes||0))||0;
+}
 
 /* ---------- storage ---------- */
-/* Family recipes live in recipes/<id>.json, listed in recipes/index.json.
-   Adds and edits on this phone are kept in localStorage and override a file with the same id.
-   Deleting a file recipe hides it on this phone only. */
-const CUSTOM_KEY="rb-custom",HIDDEN_KEY="rb-hidden";
+const CUSTOM_KEY="rb-custom",HIDDEN_KEY="rb-hidden",TOKEN_KEY="rb-gh-token";
 function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"null")}catch(e){return null}}
 function loadCustom(){const a=readStore(CUSTOM_KEY);return new Map((Array.isArray(a)?a:[]).filter(r=>r&&r.id).map(r=>[r.id,r]))}
 function loadHidden(){const a=readStore(HIDDEN_KEY);return new Set(Array.isArray(a)?a.filter(x=>typeof x==="string"):[])}
 function saveCustom(map){try{localStorage.setItem(CUSTOM_KEY,JSON.stringify([...map.values()]))}catch(e){}}
 function saveHidden(set){try{localStorage.setItem(HIDDEN_KEY,JSON.stringify([...set]))}catch(e){}}
+function getToken(){try{return (localStorage.getItem(TOKEN_KEY)||"").trim()}catch(e){return ""}}
+function setToken(v){try{if(v)localStorage.setItem(TOKEN_KEY,v.trim());else localStorage.removeItem(TOKEN_KEY)}catch(e){}}
+function rememberLocal(r){
+  const custom=loadCustom();custom.set(r.id,r);saveCustom(custom);
+  const hidden=loadHidden();if(hidden.delete(r.id))saveHidden(hidden);
+}
 async function loadBundled(){
   const res=await fetch("recipes/index.json",{cache:"no-cache"});
   if(!res.ok)throw new Error("index");
@@ -221,38 +261,227 @@ async function loadBundled(){
 }
 function applyBox(bundled){
   S.bundledIds=new Set(bundled.map(r=>r.id));
-  const custom=loadCustom(),hidden=loadHidden(),map=new Map();
+  const custom=loadCustom(),hidden=loadHidden();
+  let hiddenChanged=false;
+  for(const id of [...hidden])if(!S.bundledIds.has(id)){hidden.delete(id);hiddenChanged=true}
+  if(hiddenChanged)saveHidden(hidden);
+  const map=new Map();
   for(const r of bundled)if(!hidden.has(r.id))map.set(r.id,r);
-  for(const [id,r] of custom)if(!hidden.has(id))map.set(id,r);
+  for(const [id,r] of custom){
+    if(hidden.has(id))continue;
+    const bundledRecipe=map.get(id);
+    if(bundledRecipe&&(bundledRecipe.updated||0)>=(r.updated||0)){custom.delete(id);continue}
+    map.set(id,r);
+  }
+  saveCustom(custom);
   S.recipes=map;
 }
+function recipeFileText(r){
+  const ingredients=(r.ingredients||[]).map(i=>({grams:i.grams==null||i.grams===""?null:i.grams,item:i.item||"",qty:i.qty==null||i.qty===""?null:i.qty,unit:i.unit||""}));
+  const out={created:r.created||Date.now(),ingredients,notes:r.notes||"",servings:r.servings||1,source:r.source||"",steps:r.steps||[],tags:r.tags||[],title:r.title,updated:r.updated||Date.now()};
+  if(r.image)out.image=r.image;
+  if(r.prepMinutes)out.prepMinutes=r.prepMinutes;
+  if(r.cookMinutes)out.cookMinutes=r.cookMinutes;
+  if(r.totalMinutes)out.totalMinutes=r.totalMinutes;
+  return JSON.stringify(out,null,2)+"\n";
+}
+function utf8ToB64(s){const bytes=new TextEncoder().encode(s);let bin="";for(const b of bytes)bin+=String.fromCharCode(b);return btoa(bin)}
+function b64ToUtf8(s){const bin=atob(String(s).replace(/\s/g,""));const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)}
+function friendlyGh(status,data){
+  if(status===401)return "GitHub didn't accept that token. Check it in Settings.";
+  if(status===403)return "That token can't write yet. Set Contents and Actions to Read and write.";
+  if(status===404)return "That token can't see the Recipe-Box repo. Choose Only select repositories and pick Recipe-Box.";
+  return (data&&data.message)||"GitHub couldn't save that.";
+}
+async function ghFetch(path,opts={}){
+  const token=getToken();
+  const url=path.startsWith("http")?path:GH_API+path;
+  let res;
+  try{
+    res=await fetch(url,{method:opts.method||"GET",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},body:opts.body?JSON.stringify(opts.body):undefined});
+  }catch(e){const err=new Error("Couldn't reach GitHub. Saved on this phone instead.");err.status=0;throw err}
+  if(res.status===404&&opts.allow404)return null;
+  const text=await res.text();
+  let data=null;if(text){try{data=JSON.parse(text)}catch(e){data={message:text}}}
+  if(!res.ok){const err=new Error(friendlyGh(res.status,data));err.status=res.status;throw err}
+  return data;
+}
+async function ghGetFile(path){return ghFetch("/contents/"+path+"?ref=main",{allow404:true})}
+async function ghPutText(path,text,message){
+  for(let i=0;i<3;i++){
+    const cur=await ghGetFile(path);
+    const body={message,content:utf8ToB64(text),branch:"main"};
+    if(cur&&cur.sha)body.sha=cur.sha;
+    try{return await ghFetch("/contents/"+path,{method:"PUT",body})}
+    catch(e){if(e.status===409&&i<2)continue;throw e}
+  }
+}
+async function ghDeleteFile(path,message){
+  for(let i=0;i<3;i++){
+    const cur=await ghGetFile(path);
+    if(!cur)return;
+    try{return await ghFetch("/contents/"+path,{method:"DELETE",body:{message,sha:cur.sha,branch:"main"}})}
+    catch(e){if(e.status===409&&i<2)continue;throw e}
+  }
+}
+async function ghUpdateIndex(change,message){
+  for(let i=0;i<3;i++){
+    const cur=await ghGetFile("recipes/index.json");
+    if(!cur)throw new Error("Couldn't find the recipe list on GitHub.");
+    const json=JSON.parse(b64ToUtf8(cur.content));
+    const ids=Array.isArray(json)?json.slice():(json.recipes||[]).slice();
+    const next=change(ids);
+    const text=JSON.stringify({recipes:next},null,2)+"\n";
+    try{return await ghFetch("/contents/recipes/index.json",{method:"PUT",body:{message,content:utf8ToB64(text),branch:"main",sha:cur.sha}})}
+    catch(e){if(e.status===409&&i<2)continue;throw e}
+  }
+}
 async function saveRecipe(r){
-  r.updated=Date.now();const {id,...body}=r;
+  r.updated=Date.now();
+  const {id,...body}=r;
   if(db){try{await db.collection("recipes").doc(id).set(body)}catch(e){toast(e&&e.code==="quota_exceeded"?"Your box is full. Delete a few recipes to add more.":"Couldn't save. Check your connection and try again.");return false}}
+  if(!db&&getToken()){
+    try{
+      const exists=await ghGetFile("recipes/"+id+".json");
+      const message=(exists?"Update recipe: ":"Add recipe: ")+r.title;
+      await ghPutText("recipes/"+id+".json",recipeFileText(r),message);
+      await ghUpdateIndex(ids=>{if(!ids.includes(id))ids.push(id);return ids.slice().sort()},message);
+      rememberLocal(r);S.recipes.set(id,r);
+      return "shared";
+    }catch(e){
+      rememberLocal(r);S.recipes.set(id,r);
+      toast(e.message||"Couldn't reach GitHub. Saved on this phone instead.");
+      return "fallback";
+    }
+  }
   S.recipes.set(id,r);
-  if(!db){const custom=loadCustom();custom.set(id,r);saveCustom(custom);const hidden=loadHidden();if(hidden.delete(id))saveHidden(hidden)}
-  return true;
+  if(!db)rememberLocal(r);
+  return db?"db":"local";
 }
 async function deleteRecipe(id){
-  if(db){try{await db.collection("recipes").doc(id).delete()}catch(e){toast("Couldn't delete. Try again.");return}}
-  S.recipes.delete(id);
-  if(!db){
-    const custom=loadCustom();custom.delete(id);saveCustom(custom);
-    if(S.bundledIds&&S.bundledIds.has(id)){const hidden=loadHidden();hidden.add(id);saveHidden(hidden)}
+  const r=S.recipes.get(id);
+  if(db){try{await db.collection("recipes").doc(id).delete()}catch(e){toast("Couldn't delete. Try again.");return false}}
+  let shared=false;
+  if(!db&&getToken()&&r){
+    try{
+      const cur=await ghGetFile("recipes/"+id+".json");
+      if(cur){
+        const message="Delete recipe: "+r.title;
+        await ghDeleteFile("recipes/"+id+".json",message);
+        await ghUpdateIndex(ids=>ids.filter(x=>x!==id),message);
+        shared=true;
+      }
+    }catch(e){toast(e.message||"Couldn't delete on GitHub. Hidden on this phone instead.")}
   }
+  S.recipes.delete(id);
+  const custom=loadCustom();custom.delete(id);saveCustom(custom);
+  if(S.bundledIds&&S.bundledIds.has(id)){const hidden=loadHidden();hidden.add(id);saveHidden(hidden)}
+  return shared?"shared":"local";
+}
+function savedMessage(how){
+  if(how==="shared")return "Saved! It'll show up for everyone in about a minute.";
+  if(how==="local")return "Saved on this phone. Add a token in Settings to share it.";
+  if(how==="db")return "Recipe saved";
+  return "";
 }
 
 /* ---------- views ---------- */
+function nav(active){
+  const item=(id,icon,label)=>`<button type="button" data-act="${id}" class="${active===id?"on":""}">${icon} ${label}</button>`;
+  return `<div class="nav">${item("home","🏠","Recipes")}${item("add","➕","Add")}${item("dough","🍕","Dough")}</div>`;
+}
 function render(){
   document.body.classList.toggle("cooking",S.cook&&S.view==="detail");
   if(S.view==="detail"&&S.recipes.has(S.id))return renderDetail();
   if(S.view==="edit")return renderEdit();
   if(S.view==="add")return renderAdd();
+  if(S.view==="import")return renderImport();
+  if(S.view==="paste")return renderPaste();
+  if(S.view==="settings")return renderSettings();
   if(S.view==="dough")return renderDough();
   S.view="list";renderList();
 }
+function renderList(){
+  if(!S.loaded){$app.innerHTML='<p class="page">Loading your recipes…</p>';return}
+  const all=sorted();
+  const tags=[...new Set(all.flatMap(r=>r.tags||[]))].sort();
+  const n=all.length;
+  $app.innerHTML=`<div class="top"><div class="hi"><small>Hi, Osborn family! 👋</small><h1>What's cooking?</h1></div>
+    <div class="top-actions"><button type="button" class="gear" data-act="settings" aria-label="Settings">⚙️</button><button type="button" class="plus" data-act="add" aria-label="Add recipe">+</button></div></div>
+    ${n?`<label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search ${n} recipe${n===1?"":"s"}" value="${esc(S.q)}" aria-label="Search recipes"></label>
+    <div class="tiles">${CATS.map(([id,label,color,icon])=>{const c=countTag(id);return `<button type="button" class="tile" data-act="tag" data-tag="${id}" aria-pressed="${S.tag===id}" style="background:${color}"><span class="e">${icon}</span><b>${label}</b><small>${c} recipe${c===1?"":"s"}</small><span class="big">${icon}</span></button>`}).join("")}</div>
+    <div class="chips">${["",...tags].map(t=>`<button type="button" class="chip" data-act="tag" data-tag="${esc(t)}" aria-pressed="${S.tag===t}">${t?esc(t):"All"}</button>`).join("")}</div>`:`<div class="empty"><h2>Your box is empty</h2><p class="gentle">Add a recipe with the + button.</p></div>`}
+    <button type="button" class="dough" data-act="dough"><span class="e">🍕</span><div><b>Pizza dough calculator</b><small>Gram weights for any size, count & crust</small></div></button>
+    <div class="sec"><h2 id="sec-title">Newest ✨</h2><button type="button" id="see-all" data-act="see-all">See all</button></div>
+    <div id="items" class="grid"></div>
+    ${nav("home")}`;
+  renderItems();
+}
+function renderItems(){
+  const el=document.getElementById("items");if(!el)return;
+  const head=document.getElementById("sec-title"),see=document.getElementById("see-all");
+  const q=S.q.trim().toLowerCase();
+  let list=sorted().filter(r=>(!S.tag||(r.tags||[]).includes(S.tag))&&(!q||(r.title+" "+(r.tags||[]).join(" ")+" "+r.ingredients.map(i=>i.item).join(" ")).toLowerCase().includes(q)));
+  if(q){if(head)head.textContent="Results";if(see)see.hidden=true}
+  else if(S.tag){if(head)head.textContent=S.tag==="cocktail"?"Cocktails":S.tag.charAt(0).toUpperCase()+S.tag.slice(1);if(see)see.hidden=true}
+  else if(S.showAll){if(head)head.textContent="All recipes";if(see){see.hidden=false;see.textContent="Newest"}}
+  else{
+    if(head)head.innerHTML="Newest ✨";
+    if(see){see.hidden=false;see.textContent="See all"}
+    list=[...list].sort((a,b)=>(b.created||0)-(a.created||0)||a.title.localeCompare(b.title)).slice(0,6);
+  }
+  el.innerHTML=list.length?list.map(r=>`<button type="button" class="rt" data-act="open" data-id="${esc(r.id)}" style="background:${CC[catOf(r)]}"><span class="e">${emoji(r)}</span><div><h3>${esc(r.title)}</h3><small>Serves ${r.servings} · ${r.ingredients.length} item${r.ingredients.length===1?"":"s"}</small></div></button>`).join(""):`<p class="gentle" style="grid-column:1/-1">No recipes match that search.</p>`;
+}
+function timerChips(text,label){
+  const out=[];const re=/(\d+)(?:\s*(?:-|–|to)\s*(\d+))?\s*(hours?|hrs?|minutes?|mins?)\b/gi;let m;
+  while((m=re.exec(text))){const n=+(m[2]||m[1]);const mins=/^h/i.test(m[3])?n*60:n;if(mins>0&&mins<=24*60)out.push(`<button type="button" class="tmr" data-act="timer" data-min="${mins}" data-label="${esc(label)}">⏱ ${mins>=60&&mins%60===0?mins/60+" hr":mins+" min"}</button>`)}
+  return out.join("");
+}
+function renderDetail(){
+  const r=S.recipes.get(S.id);const serv=S.servings||r.servings;const f=serv/r.servings;
+  const anyG=r.ingredients.some(i=>i.grams!=null);
+  const ing=r.ingredients.map((i,k)=>{
+    let amt="";
+    if(S.grams&&i.grams!=null)amt=fmtG(i.grams*f)+" g";
+    else if(i.qty!=null)amt=(fmtNum(i.qty*f,i.unit)+" "+(i.unit||"")).trim();
+    const key="i"+k,done=S.checked.has(key);
+    return `<button type="button" class="ir ${done?"done":""}" data-act="check" data-key="${key}"><span class="ck ${done?"on":""}">${done?"✓":""}</span>${amt?`<span class="a">${esc(amt)}</span>`:""}<span class="t">${esc(i.item)}</span></button>`;
+  }).join("");
+  const steps=r.steps.map((s,k)=>{
+    const key="s"+k,done=S.checked.has(key);
+    return `<div class="st ${done?"done":""}"><button type="button" class="n" style="background:${TC[k%TC.length]}" data-act="check" data-key="${key}">${k+1}</button><div><div class="body" data-act="check" data-key="${key}">${esc(s)}</div>${timerChips(s,"Step "+(k+1))}</div></div>`;
+  }).join("");
+  const mins=timedMinutes(r);
+  const img=safeImg(r.image);
+  $app.innerHTML=`<div class="hero" style="background:${heroColor(r)}"><button type="button" class="bk" data-act="home" aria-label="Back">‹</button>
+    ${img?`<img class="hero-img" alt="" src="${esc(img)}">`:`<div class="em">${emoji(r)}</div>`}
+    <h1>${esc(r.title)}</h1>${r.source?`<p>${esc(r.source)}</p>`:""}</div>
+    <div class="sheet">
+      <div class="stats"><div class="stat"><b>${r.ingredients.length}</b><small>Items</small></div><div class="stat"><b>${r.steps.length}</b><small>Steps</small></div><div class="stat"><b>${mins||"–"}</b><small>Min timed</small></div></div>
+      <div class="ctl">
+        <div class="stepper" role="group" aria-label="Servings"><button type="button" data-act="serv" data-d="-1" aria-label="Fewer servings">−</button><span>${serv} serving${serv===1?"":"s"}</span><button type="button" data-act="serv" data-d="1" aria-label="More servings">+</button></div>
+        ${anyG?`<div class="seg" role="group" aria-label="Units"><button type="button" data-act="units" data-g="1" class="${S.grams?"on":""}" aria-pressed="${S.grams}">Grams</button><button type="button" data-act="units" data-g="0" class="${S.grams?"":"on"}" aria-pressed="${!S.grams}" aria-label="Cups and spoons">Cups</button></div>`:""}
+      </div>
+      ${S.cook?`<p class="hint">Tap an ingredient or step to cross it off.</p>`:""}
+      <h2 class="h">🛒 Ingredients</h2><div class="ing">${ing||'<p class="gentle">None listed</p>'}</div>
+      <h2 class="h">👩‍🍳 Steps</h2>${steps||'<p class="gentle">None listed</p>'}
+      ${r.notes?`<h2 class="h">📝 Notes</h2><div class="note">${esc(r.notes)}</div>`:""}
+      <div class="act"><button type="button" data-act="edit">✏️ Edit</button>${sample?`<button type="button" data-act="adjust-open">✨ Change</button>`:""}<button type="button" class="del" data-act="del">🗑️ Delete</button></div>
+      <div id="adjust"></div>
+    </div>
+    <div class="cook"><button type="button" data-act="cook">${S.cook?"Done cooking":"🔥 Start cooking"}</button></div>`;
+  if(S.adjustOpen)renderAdjust();
+}
+function renderAdjust(){
+  const el=document.getElementById("adjust");if(!el)return;
+  el.innerHTML=`<div class="card"><h2>Change this recipe</h2>
+    <label class="lbl" for="adj">What should change?</label>
+    <textarea class="field" id="adj">${esc(S.adjustText)}</textarea>
+    <button type="button" class="btn wide" data-act="adjust-go" ${S.busy?"disabled":""}>${S.busy?"Rewriting…":"Rewrite recipe"}</button>
+    <button type="button" class="btn ghost wide" data-act="adjust-close">Cancel</button>
+    <div class="status ${S.statusErr?"err":""}">${esc(S.status)}</div></div>`;
+}
 
-/* ---------- pizza dough calculator ---------- */
 const DOUGH={thin:{label:"Thin",dens:1.6,water:58,oil:3,sugar:0},regular:{label:"Regular",dens:2.11,water:62,oil:2,sugar:1},thick:{label:"Thick",dens:2.75,water:65,oil:4,sugar:2}};
 const YEAST={idy:["Instant yeast",1],ady:["Active dry yeast",1.25],fresh:["Fresh yeast",3]};
 let D={size:16,count:6,thick:"regular",gf:false,yeast:"idy",ferment:"cold"};
@@ -292,139 +521,148 @@ function doughSteps(c){
 function doughTitle(){return`Pizza Dough, ${D.count} × ${D.size}" ${DOUGH[D.thick].label.toLowerCase()}${D.gf?", gluten-free":""}`}
 function renderDough(){
   const c=doughCalc(),steps=doughSteps(c);
-  const seg=(k,opts,label)=>`<div class="seg" role="group" aria-label="${label}">${opts.map(([v,l])=>`<button data-act="d-set" data-k="${k}" data-v="${v}" aria-pressed="${String(D[k])===String(v)}">${l}</button>`).join("")}</div>`;
-  const stepper=(k,label,text)=>`<div class="stepper" role="group" aria-label="${label}"><button data-act="d-step" data-k="${k}" data-d="-1" aria-label="Less">−</button><span>${text}</span><button data-act="d-step" data-k="${k}" data-d="1" aria-label="More">+</button></div>`;
-  $app.innerHTML=`<button class="btn quiet back" data-act="home">‹ All recipes</button>
-  <article class="cardx">
-    <h1>Pizza Dough Calculator</h1>
-    <div class="src">Pick a size, count and style. Everything is weighed in grams.</div>
-    <div class="opt"><span class="lbl">Pizza size</span><div class="row2">${stepper("size","Pizza size",D.size+" inch")}
-      ${[10,12,14,16,18].map(n=>`<button class="chip" data-act="d-set" data-k="size" data-v="${n}" aria-pressed="${D.size===n}">${n}"</button>`).join("")}</div></div>
-    <div class="opt"><span class="lbl">How many pizzas</span><div class="row2">${stepper("count","Number of pizzas",D.count+" pizza"+(D.count===1?"":"s"))}</div></div>
-    <div class="opt"><span class="lbl">Crust</span><div class="row2">${seg("thick",[["thin","Thin"],["regular","Regular"],["thick","Thick"]],"Crust thickness")}${seg("gf",[["false","Regular flour"],["true","Gluten-free"]],"Flour")}</div></div>
-    <div class="opt"><span class="lbl">Rise</span><div class="row2">${seg("ferment",[["cold","Fridge, 2–4 days"],["same","Same day"]],"Rise")}</div></div>
-    <div class="opt"><span class="lbl">Yeast</span><div class="row2">${seg("yeast",[["idy","Instant"],["ady","Active dry"],["fresh","Fresh"]],"Yeast type")}</div></div>
-    <div class="stats">
-      <div class="stat"><b>${c.ball} g</b><small>each dough ball</small></div>
-      <div class="stat"><b>${fmtG(c.total)} g</b><small>total dough</small></div>
-      <div class="stat"><b>${c.water}%</b><small>hydration</small></div>
-    </div>
-    <h3>Ingredients</h3>
-    <table class="dt"><thead><tr><th>Ingredient</th><th class="n">Amount</th><th class="n">Baker's %</th></tr></thead><tbody>
-    ${c.rows.map(r=>`<tr><td>${esc(r.name)}${/yeast/i.test(r.name)&&yeastHint(r.g)?`<small>${yeastHint(r.g)}</small>`:""}</td><td class="n">${fmtG(r.g)} g</td><td class="n">${r.pct}%</td></tr>`).join("")}
-    </tbody></table>
-    <h3>Steps</h3><ol class="steps">${steps.map((s,k)=>`<li><div>${esc(s)}</div>${timerChips(s,"Dough step "+(k+1))}</li>`).join("")}</ol>
-    ${D.gf?`<h3>Notes</h3><p class="notes">Use a blend made for pizza or bread (one with xanthan gum or psyllium). All-purpose gluten-free flour makes a crumbly crust.</p>`:""}
-  </article>
-  <div class="actions"><button class="btn" data-act="d-save">Save to Recipe Box</button><button class="btn ghost" data-act="d-copy">Copy recipe</button></div>`;
+  const seg=(k,opts,label)=>`<div class="seg" role="group" aria-label="${label}">${opts.map(([v,l])=>`<button type="button" data-act="d-set" data-k="${k}" data-v="${v}" aria-pressed="${String(D[k])===String(v)}">${l}</button>`).join("")}</div>`;
+  const stepper=(k,label,text)=>`<div class="stepper" role="group" aria-label="${label}"><button type="button" data-act="d-step" data-k="${k}" data-d="-1" aria-label="Less">−</button><span>${text}</span><button type="button" data-act="d-step" data-k="${k}" data-d="1" aria-label="More">+</button></div>`;
+  $app.innerHTML=`<div class="hero short" style="background:var(--sky);color:var(--ink)"><button type="button" class="bk ink" data-act="home" aria-label="Back">‹</button><div class="em">🍕</div><h1>Pizza dough</h1><p>Gram weights for any size, count and crust.</p></div>
+    <div class="sheet">
+      <div class="opt"><span class="lbl">Pizza size</span><div class="row2">${stepper("size","Pizza size",D.size+" inch")}
+        ${[10,12,14,16,18].map(n=>`<button type="button" class="chip" data-act="d-set" data-k="size" data-v="${n}" aria-pressed="${D.size===n}">${n}"</button>`).join("")}</div></div>
+      <div class="opt"><span class="lbl">How many pizzas</span><div class="row2">${stepper("count","Number of pizzas",D.count+" pizza"+(D.count===1?"":"s"))}</div></div>
+      <div class="opt"><span class="lbl">Crust</span><div class="row2">${seg("thick",[["thin","Thin"],["regular","Regular"],["thick","Thick"]],"Crust thickness")}</div></div>
+      <div class="opt"><div class="row2">${seg("gf",[["false","Regular flour"],["true","Gluten-free"]],"Flour")}</div></div>
+      <div class="opt"><span class="lbl">Rise</span><div class="row2">${seg("ferment",[["cold","Fridge, 2–4 days"],["same","Same day"]],"Rise")}</div></div>
+      <div class="opt"><span class="lbl">Yeast</span><div class="row2">${seg("yeast",[["idy","Instant"],["ady","Active dry"],["fresh","Fresh"]],"Yeast type")}</div></div>
+      <div class="stats" style="margin-top:16px"><div class="stat"><b>${c.ball} g</b><small>each ball</small></div><div class="stat"><b>${fmtG(c.total)} g</b><small>total dough</small></div><div class="stat"><b>${c.water}%</b><small>hydration</small></div></div>
+      <h2 class="h">🛒 Ingredients</h2>
+      <div class="card"><table class="dt">${c.rows.map(r=>`<tr><td>${esc(r.name)}${/yeast/i.test(r.name)&&yeastHint(r.g)?`<small style="display:block;color:var(--muted)">${yeastHint(r.g)}</small>`:""}</td><td class="n">${fmtG(r.g)} g</td><td class="n">${r.pct}%</td></tr>`).join("")}</table></div>
+      <h2 class="h">👩‍🍳 Steps</h2>${steps.map((s,k)=>`<div class="st"><div class="n" style="background:${TC[k%TC.length]}">${k+1}</div><div><div>${esc(s)}</div>${timerChips(s,"Dough step "+(k+1))}</div></div>`).join("")}
+      ${D.gf?`<h2 class="h">📝 Notes</h2><div class="note">Use a blend made for pizza or bread (one with xanthan gum or psyllium). All-purpose gluten-free flour makes a crumbly crust.</div>`:""}
+      <button type="button" class="btn wide" data-act="d-save">Save to Recipe Box</button>
+      <button type="button" class="btn ghost wide" data-act="d-copy">Copy recipe</button>
+    </div>${nav("dough")}`;
 }
 function doughText(){
   const c=doughCalc();
   return doughTitle()+"\n\nIngredients\n"+c.rows.map(r=>`${fmtG(r.g)} g ${r.name} (${r.pct}%)`).join("\n")+"\n\nSteps\n"+doughSteps(c).map((s,k)=>`${k+1}. ${s}`).join("\n");
 }
-function renderList(){
-  if(!S.loaded){$app.innerHTML='<p class="muted">Loading your recipes…</p>';return}
-  const all=sorted();const tags=[...new Set(all.flatMap(r=>r.tags||[]))].sort();
-  $app.innerHTML=`<div class="top"><h1>Recipe Box</h1><button class="btn" data-act="add">Add recipe</button></div>
-  <div class="list tools" style="margin:0 0 14px"><button class="row" data-act="dough"><h2>Pizza dough calculator</h2><div class="meta">Gram weights for any size, count and crust</div></button></div>
-  ${all.length?`<input class="search" id="q" type="search" placeholder="Search ${all.length} recipe${all.length===1?"":"s"}" value="${esc(S.q)}" aria-label="Search recipes">
-  ${tags.length?`<div class="chips">${["",...tags].map(t=>`<button class="chip" data-act="tag" data-tag="${esc(t)}" aria-pressed="${S.tag===t}">${t?esc(t):"All"}</button>`).join("")}</div>`:""}
-  <div id="items"></div>`:`<div class="empty"><h2>Your box is empty</h2><p>Snap a photo of a recipe card or clipping, paste one from a website, or type it in. There's no limit on how many you keep.</p><button class="btn" data-act="add">Add your first recipe</button></div>`}`;
-  renderItems();
-}
-function renderItems(){
-  const el=document.getElementById("items");if(!el)return;
-  const q=S.q.trim().toLowerCase();
-  const list=sorted().filter(r=>(!S.tag||(r.tags||[]).includes(S.tag))&&(!q||(r.title+" "+(r.tags||[]).join(" ")+" "+r.ingredients.map(i=>i.item).join(" ")).toLowerCase().includes(q)));
-  el.innerHTML=list.length?`<div class="list">${list.map(r=>`<button class="row" data-act="open" data-id="${esc(r.id)}"><h2>${esc(r.title)}</h2><div class="meta">Serves ${r.servings}${(r.tags||[]).length?", "+r.tags.map(esc).join(", "):""}</div></button>`).join("")}</div>`
-    :`<p class="muted" style="margin-top:16px">No recipes match that search.</p>`;
-}
-function timerChips(text,label){
-  const out=[];const re=/(\d+)(?:\s*(?:-|–|to)\s*(\d+))?\s*(hours?|hrs?|minutes?|mins?)\b/gi;let m;
-  while((m=re.exec(text))){const n=+(m[2]||m[1]);const mins=/^h/i.test(m[3])?n*60:n;if(mins>0&&mins<=24*60)out.push(`<button class="tmr" data-act="timer" data-min="${mins}" data-label="${esc(label)}">⏱ ${mins>=60&&mins%60===0?mins/60+" hr":mins+" min"}</button>`)}
-  return out.join("");
-}
-function renderDetail(){
-  const r=S.recipes.get(S.id);const serv=S.servings||r.servings;const f=serv/r.servings;
-  const anyG=r.ingredients.some(i=>i.grams!=null);
-  const ing=r.ingredients.map((i,k)=>{
-    let amt="";
-    if(S.grams&&i.grams!=null)amt=fmtG(i.grams*f)+" g";
-    else if(i.qty!=null)amt=(fmtNum(i.qty*f,i.unit)+" "+(i.unit||"")).trim();
-    const key="i"+k;
-    return`<li data-act="check" data-key="${key}" class="${S.checked.has(key)?"done":""}"><span class="amt">${esc(amt)}</span><span>${esc(i.item)}</span></li>`;
-  }).join("");
-  const steps=r.steps.map((s,k)=>{const key="s"+k;return`<li class="${S.checked.has(key)?"done":""}"><div data-act="check" data-key="${key}">${esc(s)}</div>${timerChips(s,"Step "+(k+1))}</li>`}).join("");
-  $app.innerHTML=`<button class="btn quiet back" data-act="home">‹ All recipes</button>
-  <article class="cardx">
-    <h1>${esc(r.title)}</h1>
-    ${r.source?`<div class="src">${esc(r.source)}</div>`:""}
-    <div class="controls">
-      <div class="stepper" role="group" aria-label="Servings"><button data-act="serv" data-d="-1" aria-label="Fewer servings">−</button><span>${serv} serving${serv===1?"":"s"}</span><button data-act="serv" data-d="1" aria-label="More servings">+</button></div>
-      ${anyG?`<div class="seg" role="group" aria-label="Units"><button data-act="units" data-g="1" aria-pressed="${S.grams}">Grams</button><button data-act="units" data-g="0" aria-pressed="${!S.grams}">Cups &amp; spoons</button></div>`:""}
-    </div>
-    ${S.cook?`<p class="muted" style="margin:6px 0 0">Tap an ingredient or step to cross it off.</p>`:""}
-    <h3>Ingredients</h3><ul class="ing">${ing||'<li class="muted">None listed</li>'}</ul>
-    <h3>Steps</h3><ol class="steps">${steps||'<li class="muted">None listed</li>'}</ol>
-    ${r.notes?`<h3>Notes</h3><p class="notes">${esc(r.notes)}</p>`:""}
-  </article>
-  <div class="actions">
-    <button class="btn" data-act="cook">${S.cook?"Done cooking":"Start cooking"}</button>
-    <button class="btn ghost" data-act="edit">Edit</button>
-    ${sample?`<button class="btn ghost" data-act="adjust-open">Change with Claude</button>`:""}
-    <button class="btn quiet" data-act="del" style="color:var(--margin)">Delete</button>
-  </div>
-  <div id="adjust"></div>`;
-  if(S.adjustOpen)renderAdjust();
-}
-function renderAdjust(){
-  const el=document.getElementById("adjust");if(!el)return;
-  el.innerHTML=`<div class="panel"><h2>Change this recipe</h2>
-  <label for="adj">What should change? <small>Claude rewrites the recipe and you review it before saving.</small></label>
-  <textarea class="field" id="adj" placeholder="Use butter instead of margarine and add cheese. Double it for a crowd.">${esc(S.adjustText)}</textarea>
-  <div class="actions"><button class="btn" data-act="adjust-go" ${S.busy?"disabled":""}>${S.busy?"Rewriting…":"Rewrite recipe"}</button><button class="btn quiet" data-act="adjust-close">Cancel</button></div>
-  <div class="status ${S.statusErr?"err":""}">${esc(S.status)}</div></div>`;
-}
 function renderAdd(){
-  const tab=S.addTab==="photo"&&!(sample&&imgOK)?(sample?"paste":"type"):S.addTab;
-  const tabBtn=(k,l)=>`<button class="chip" data-act="tab" data-tab="${k}" aria-pressed="${tab===k}">${l}</button>`;
-  $app.innerHTML=`<button class="btn quiet back" data-act="home">‹ All recipes</button>
-  <div class="panel"><h2>Add a recipe</h2>
-  <div class="tabs">${sample&&imgOK?tabBtn("photo","From a photo"):""}${sample?tabBtn("paste","Paste text"):""}${tabBtn("type","Type it in")}</div>
-  ${tab==="photo"?`<label class="photo">Take or choose a photo of a recipe card, cookbook page, or clipping<input type="file" id="pic" accept="image/*"></label>
-     <p class="muted" style="margin:10px 0 0">Claude reads it, fills in the recipe with gram weights, and you check it before saving.</p>`:""}
-  ${tab==="paste"?`<label for="paste">Paste a recipe <small>from a website, email, or notes app</small></label>
-     <textarea class="field" id="paste" style="min-height:200px">${esc(S.pasteText)}</textarea>
-     <div class="actions"><button class="btn" data-act="paste-go" ${S.busy?"disabled":""}>${S.busy?"Reading…":"Read recipe"}</button></div>`:""}
-  ${tab==="type"?`<div class="actions" style="margin-top:4px"><button class="btn" data-act="blank">Start a blank recipe</button></div>`:""}
-  <div class="status ${S.statusErr?"err":""}">${esc(S.status)}</div></div>`;
-  const pic=document.getElementById("pic");if(pic)pic.addEventListener("change",()=>pic.files[0]&&importFrom(null,pic.files[0]));
+  $app.innerHTML=`<div class="page"><button type="button" class="back" data-act="home">‹ All recipes</button>
+    <h1>Add a recipe</h1>
+    <p class="gentle">${getToken()?"Saves go to the shared recipe box.":"Without a GitHub token, new recipes stay on this phone. Add one in Settings to share them."}</p>
+    <button type="button" class="choice" data-act="import"><b>🔗 Add from link</b><small>Paste a recipe URL. GitHub reads the page and saves it for everyone.</small></button>
+    <button type="button" class="choice" data-act="paste-open"><b>📋 Paste recipe text</b><small>We'll fill in the form. You can fix anything before saving.</small></button>
+    <button type="button" class="choice" data-act="blank"><b>✏️ Type it in</b><small>Start from a blank card.</small></button>
+    ${sample&&imgOK?`<button type="button" class="choice" data-act="photo-open"><b>📷 From a photo</b><small>Claude reads a recipe card or clipping.</small></button>`:""}
+    ${sample?`<button type="button" class="choice" data-act="claude-paste"><b>✨ Let Claude read text</b><small>Paste a page and Claude turns it into a recipe.</small></button>`:""}
+    <button type="button" class="choice" data-act="settings"><b>⚙️ Settings</b><small>${getToken()?"A GitHub token is saved on this phone.":"Add a token so everyone gets new recipes."}</small></button>
+    <div class="status ${S.statusErr?"err":""}">${esc(S.status)}</div>
+    <div id="photo-slot"></div>
+  </div>${nav("add")}`;
+}
+function renderImport(){
+  $app.innerHTML=`<div class="page"><button type="button" class="back" data-act="add">‹ Add</button>
+    <h1>Add from link</h1>
+    <p class="gentle">Paste a link to a recipe page. We'll read the structured recipe on it and save it to the shared box.</p>
+    <label class="lbl" for="import-url">Recipe URL</label>
+    <textarea class="field" id="import-url" rows="2" placeholder="https://" style="min-height:72px">${esc(S.importUrl)}</textarea>
+    <button type="button" class="btn wide" data-act="import-go" ${S.busy?"disabled":""}>${S.busy?"Importing…":"Import recipe"}</button>
+    <div class="status ${S.statusErr?"err":""}">${esc(S.status)}</div>
+    ${S.offerPaste?`<button type="button" class="btn ghost wide" data-act="paste-open">Paste recipe text instead</button>`:""}
+    ${getToken()?"":`<p class="gentle">This needs a GitHub token. <button type="button" data-act="settings" style="color:var(--coral);font-weight:800">Open Settings</button></p>`}
+  </div>${nav("add")}`;
+}
+function renderPaste(){
+  $app.innerHTML=`<div class="page"><button type="button" class="back" data-act="add">‹ Add</button>
+    <h1>Paste recipe text</h1>
+    <label class="lbl" for="paste">Paste the whole recipe</label>
+    <textarea class="field" id="paste" style="min-height:220px">${esc(S.pasteText)}</textarea>
+    <button type="button" class="btn wide" data-act="paste-use">Fill in the form</button>
+    <p class="gentle">Look for an Ingredients section and a Steps section. You can fix the card before saving.</p>
+  </div>${nav("add")}`;
+}
+function renderSettings(){
+  const saved=!!getToken();
+  $app.innerHTML=`<div class="page"><button type="button" class="back" data-act="home">‹ All recipes</button>
+    <h1>Settings</h1>
+    <p class="gentle">${saved?"A token is saved on this phone. Adds, edits, and deletes update the shared box.":"Without a token, adds, edits, and deletes stay on this phone."}</p>
+    <div class="help"><b>Make a token</b>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+        <li>Repository access: <b>Only select repositories</b>, then choose <b>Recipe-Box</b>.</li>
+        <li>Permissions: <b>Contents: Read and write</b> and <b>Actions: Read and write</b>.</li>
+        <li>Generate the token and paste it here. It stays in this browser only.</li>
+      </ol>
+    </div>
+    <label class="lbl" for="token">GitHub token</label>
+    <input class="field" id="token" type="password" autocomplete="off" placeholder="${saved?"Token saved — paste a new one to replace it":"github_pat_…"}">
+    <button type="button" class="btn wide" data-act="save-token">Save token</button>
+    ${saved?`<button type="button" class="btn ghost wide" data-act="clear-token">Remove token from this phone</button>`:""}
+    <div class="status ${S.statusErr?"err":""}">${esc(S.status)}</div>
+  </div>${nav("")}`;
 }
 function renderEdit(){
   const d=S.draft||normalize({});
-  $app.innerHTML=`<button class="btn quiet back" data-act="${S.editMode==="edit"||S.editMode==="revise"?"back-detail":"home"}">‹ Cancel</button>
-  <div class="panel"><h2>${S.editMode==="edit"?"Edit recipe":S.editMode==="revise"?"Review Claude's changes":"Check the recipe"}</h2>
-  <label for="f-title">Name</label><input class="field" id="f-title" value="${esc(d.title)}">
-  <div class="two"><div><label for="f-serv">Servings</label><input class="field" id="f-serv" type="number" min="1" inputmode="numeric" value="${d.servings}"></div>
-  <div><label for="f-tags">Tags <small>comma separated</small></label><input class="field" id="f-tags" value="${esc(d.tags.join(", "))}" placeholder="dinner, beef"></div></div>
-  <label for="f-ing">Ingredients <small>one per line, grams in brackets: 2 cups flour (250 g)</small></label>
-  <textarea class="field" id="f-ing" style="min-height:220px">${esc(d.ingredients.map(lineOf).join("\n"))}</textarea>
-  <label for="f-steps">Steps <small>one per line</small></label>
-  <textarea class="field" id="f-steps" style="min-height:220px">${esc(d.steps.join("\n"))}</textarea>
-  <label for="f-notes">Notes</label><textarea class="field" id="f-notes">${esc(d.notes)}</textarea>
-  <label for="f-src">Source</label><input class="field" id="f-src" value="${esc(d.source)}" placeholder="Grandma's card, a website, a cookbook">
-  <div class="actions">${S.editMode==="revise"
-    ?`<button class="btn" data-act="save" data-as="replace">Replace original</button><button class="btn ghost" data-act="save" data-as="new">Save as new recipe</button>`
-    :`<button class="btn" data-act="save" data-as="${S.editMode==="edit"?"replace":"new"}">Save recipe</button>`}</div></div>`;
+  $app.innerHTML=`<div class="page"><button type="button" class="back" data-act="${S.editMode==="edit"||S.editMode==="revise"?"back-detail":"home"}">‹ Cancel</button>
+    <h1>${S.editMode==="edit"?"Edit recipe":S.editMode==="revise"?"Review changes":"New recipe"}</h1>
+    <label class="lbl" for="f-title">Name</label><input class="field" id="f-title" value="${esc(d.title)}">
+    <div class="two"><div><label class="lbl" for="f-serv">Servings</label><input class="field" id="f-serv" type="number" min="1" inputmode="numeric" value="${d.servings}"></div>
+    <div><label class="lbl" for="f-tags">Tags</label><input class="field" id="f-tags" value="${esc((d.tags||[]).join(", "))}" placeholder="dinner, beef"></div></div>
+    <label class="lbl" for="f-ing">Ingredients <small style="color:var(--muted);font-weight:700">one per line, grams in parentheses</small></label>
+    <textarea class="field" id="f-ing" style="min-height:180px">${esc((d.ingredients||[]).map(lineOf).join("\n"))}</textarea>
+    <label class="lbl" for="f-steps">Steps <small style="color:var(--muted);font-weight:700">one per line</small></label>
+    <textarea class="field" id="f-steps" style="min-height:160px">${esc((d.steps||[]).join("\n"))}</textarea>
+    <label class="lbl" for="f-notes">Notes</label><textarea class="field" id="f-notes">${esc(d.notes||"")}</textarea>
+    <label class="lbl" for="f-src">Source</label><input class="field" id="f-src" value="${esc(d.source||"")}" placeholder="Grandma's card, a website, a cookbook">
+    <div class="act">${S.editMode==="revise"
+      ?`<button type="button" class="btn" data-act="save" data-as="replace">Replace original</button><button type="button" class="btn ghost" data-act="save" data-as="new">Save as new</button>`
+      :`<button type="button" class="btn" data-act="save" data-as="${S.editMode==="edit"?"replace":"new"}">Save recipe</button>`}</div>
+  </div>`;
   window.scrollTo(0,0);
 }
 function readForm(){
   const v=id=>document.getElementById(id).value;
-  return normalize({title:v("f-title").trim(),servings:v("f-serv"),tags:v("f-tags"),
+  const out=normalize({title:v("f-title").trim(),servings:v("f-serv"),tags:v("f-tags"),
     ingredients:v("f-ing").split("\n").map(parseLine).filter(Boolean),steps:v("f-steps").split("\n"),notes:v("f-notes").trim(),source:v("f-src").trim()});
+  if(S.draft){for(const k of ["image","prepMinutes","cookMinutes","totalMinutes"])if(S.draft[k])out[k]=S.draft[k]}
+  return out;
+}
+function parsePasted(text){
+  const lines=text.replace(/\r/g,"").split("\n");
+  const nonempty=lines.map(l=>l.trim()).filter(Boolean);
+  if(!nonempty.length)return normalize({});
+  const title=nonempty[0].replace(/:$/,"");
+  let mode="",sawHeader=false;
+  const ing=[],steps=[],notes=[];
+  let servings=null;
+  for(const raw of lines.slice(lines.findIndex(l=>l.trim()===nonempty[0])+1)){
+    const line=raw.trim();if(!line)continue;
+    const low=line.toLowerCase().replace(/:$/,"");
+    if(/^ingredients?$/.test(low)){mode="ing";sawHeader=true;continue}
+    if(/^(instructions|directions|method|steps|preparation)$/.test(low)){mode="steps";sawHeader=true;continue}
+    if(/^notes?$/.test(low)){mode="notes";sawHeader=true;continue}
+    const serv=low.match(/^serv(?:es|ings)?\s*:?\s*(\d+)/)||(!mode&&low.match(/(\d+)\s+servings?/));
+    if(serv&&!mode){servings=+serv[1];continue}
+    if(mode==="ing")ing.push(line);
+    else if(mode==="steps")steps.push(line);
+    else if(mode==="notes")notes.push(line);
+    else ing.push(line);
+  }
+  if(!sawHeader){
+    const guessedIng=[],guessedSteps=[];
+    for(const line of ing){
+      const parsed=parseLine(line);
+      if(/^\d+[.)]\s+/.test(line)||!parsed||parsed.qty==null)guessedSteps.push(line.replace(/^\d+[.)]\s*/,""));
+      else guessedIng.push(line);
+    }
+    const draft=normalize({title,servings:servings||4,ingredients:guessedIng,steps:guessedSteps,notes:notes.join("\n")});
+    if(title)draft.title=title.slice(0,140);
+    return draft;
+  }
+  const draft=normalize({title,servings:servings||4,ingredients:ing,steps,notes:notes.join("\n")});
+  if(title)draft.title=title.slice(0,140);
+  return draft;
 }
 
-/* ---------- Claude ---------- */
 const SHAPE=`Reply with only a JSON object in this exact shape:
 {"title": string, "servings": number, "tags": [string], "ingredients": [{"qty": number or null, "unit": string, "item": string, "grams": number or null}], "steps": [string], "notes": string, "source": string}
 Rules:
@@ -461,19 +699,58 @@ async function adjustRecipe(){
   }catch(e){S.status=samplErr(e);S.statusErr=true}
   S.busy=false;renderAdjust();
 }
+function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
+async function runImport(url){
+  if(!getToken()){S.status="Add a GitHub token in Settings to import from a link.";S.statusErr=true;S.offerPaste=true;render();return}
+  S.busy=true;S.status="Importing…";S.statusErr=false;S.offerPaste=false;render();
+  const since=Date.now();
+  try{
+    const res=await fetch(GH_API+"/actions/workflows/import-recipe.yml/dispatches",{method:"POST",headers:{Authorization:"Bearer "+getToken(),Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Content-Type":"application/json"},body:JSON.stringify({ref:"main",inputs:{url}})});
+    if(res.status!==204&&!res.ok){let data={};try{data=await res.json()}catch(e){}throw Object.assign(new Error(friendlyGh(res.status,data)),{status:res.status})}
+    let run=null;
+    for(let i=0;i<40;i++){
+      await sleep(i?3000:2000);
+      const data=await ghFetch(GH_API+"/actions/workflows/import-recipe.yml/runs?per_page=10");
+      const hits=(data.workflow_runs||[]).filter(r=>r.event==="workflow_dispatch"&&Date.parse(r.created_at)>=since-15000);
+      if(!hits.length)continue;
+      run=hits[0];
+      if(run.status==="completed")break;
+      const el=document.querySelector(".status");if(el)el.textContent="Importing…";
+    }
+    if(!run||run.status!=="completed")throw new Error("The import is taking a while. Check the Actions tab, then pull to refresh.");
+    if(run.conclusion!=="success")throw new Error("Couldn't read a recipe from that page.");
+    const commit=await ghFetch(GH_API+"/commits/"+run.head_sha);
+    const file=(commit.files||[]).find(f=>/^recipes\/[^/]+\.json$/.test(f.filename)&&f.filename!=="recipes/index.json");
+    let id=null;
+    if(file){
+      id=file.filename.slice("recipes/".length,-5);
+      const remote=await ghGetFile(file.filename);
+      if(remote){const data=JSON.parse(b64ToUtf8(remote.content));const rec={...data,id};rememberLocal(rec);S.recipes.set(id,rec)}
+    }
+    try{const bundled=await loadBundled();applyBox(bundled)}catch(e){}
+    S.busy=false;S.status="";S.importUrl="";
+    if(id&&S.recipes.has(id)){S.id=id;S.view="detail";S.servings=null;S.checked.clear();S.cook=false}
+    else S.view="list";
+    render();
+    toast("Saved! It'll show up for everyone in about a minute.");
+    return;
+  }catch(e){
+    S.status=(e.message||"Couldn't read a recipe from that page.")+" You can paste the recipe text instead.";
+    S.statusErr=true;S.offerPaste=true;
+  }
+  S.busy=false;render();
+}
 
-/* ---------- timers ---------- */
 let tick=null;
 function beep(){try{const A=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=880;g.gain.value=.2;o.connect(g).connect(A.destination);o.start(A.currentTime+t);o.stop(A.currentTime+t+.2)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
 function drawTimers(){
   const el=document.getElementById("timers");const now=Date.now();
   el.innerHTML=S.timers.map(t=>{const left=Math.max(0,Math.round((t.end-now)/1000));const mm=Math.floor(left/60),ss=String(left%60).padStart(2,"0");
-    return`<div class="timer ${left===0?"ring":""}"><b>${left===0?"Done":mm+":"+ss}</b><span>${esc(t.label)}</span><button data-act="timer-x" data-id="${t.id}">${left===0?"OK":"Cancel"}</button></div>`}).join("");
+    return`<div class="timer ${left===0?"ring":""}"><b>${left===0?"Done":mm+":"+ss}</b><span>${esc(t.label)}</span><button type="button" data-act="timer-x" data-id="${t.id}">${left===0?"OK":"Cancel"}</button></div>`}).join("");
   S.timers.forEach(t=>{if(!t.rang&&t.end<=now){t.rang=true;beep()}});
   if(!S.timers.length&&tick){clearInterval(tick);tick=null}
 }
 function startTimer(min,label){S.timers.push({id:uid(),end:Date.now()+min*60000,label:label+", "+min+" min"});if(!tick)tick=setInterval(drawTimers,1000);drawTimers()}
-
 async function setCook(on){
   S.cook=on;if(!on)S.checked.clear();
   try{if(on&&navigator.wakeLock){wakeLock=await navigator.wakeLock.request("screen")}else if(wakeLock){await wakeLock.release();wakeLock=null}}catch(e){}
@@ -481,55 +758,84 @@ async function setCook(on){
 }
 document.addEventListener("visibilitychange",()=>{if(S.cook&&document.visibilityState==="visible"&&navigator.wakeLock){navigator.wakeLock.request("screen").then(w=>wakeLock=w).catch(()=>{})}});
 
-/* ---------- events ---------- */
 document.addEventListener("input",e=>{
   if(e.target.id==="q"){S.q=e.target.value;renderItems()}
   if(e.target.id==="paste")S.pasteText=e.target.value;
+  if(e.target.id==="import-url")S.importUrl=e.target.value;
   if(e.target.id==="adj")S.adjustText=e.target.value;
 });
 document.addEventListener("click",async e=>{
   const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act;
-  if(act==="add"){S.view="add";S.status="";render()}
+  if(act==="add"){S.view="add";S.status="";S.statusErr=false;S.offerPaste=false;render()}
+  else if(act==="import"){S.view="import";S.status="";S.statusErr=false;render()}
+  else if(act==="paste-open"){S.view="paste";render()}
+  else if(act==="settings"){S.view="settings";S.status="";S.statusErr=false;render()}
   else if(act==="dough"){S.view="dough";render();window.scrollTo(0,0)}
+  else if(act==="see-all"){S.showAll=!S.showAll;if(S.showAll)S.tag="";renderList()}
   else if(act==="d-set"){let v=a.dataset.v;v=v==="true"?true:v==="false"?false:/^\d+$/.test(v)?+v:v;D[a.dataset.k]=v;saveD();render()}
   else if(act==="d-step"){const k=a.dataset.k,lim=k==="size"?[6,24]:[1,40];D[k]=Math.min(lim[1],Math.max(lim[0],D[k]+ +a.dataset.d));saveD();render()}
-  else if(act==="d-copy"){try{await navigator.clipboard.writeText(doughText());toast("Recipe copied")}catch(e){toast("Couldn't copy here. Save it to your Recipe Box instead.")}}
+  else if(act==="d-copy"){try{await navigator.clipboard.writeText(doughText());toast("Recipe copied")}catch(err){toast("Couldn't copy here. Save it to your Recipe Box instead.")}}
   else if(act==="d-save"){
     const c=doughCalc();
-    const rec={id:uid(),created:Date.now(),title:doughTitle(),servings:D.count,tags:["pizza","dough"],
-      ingredients:c.rows.map(r=>{const g=r.g<10?Math.round(r.g*10)/10:Math.round(r.g);return{qty:g,unit:"g",item:r.name+(/yeast/i.test(r.name)&&yeastHint(r.g)?` (${yeastHint(r.g)})`:""),grams:g}}),
+    const title=doughTitle();
+    const rec={id:uniqueId(title),created:Date.now(),title,servings:D.count,tags:["dinner","pizza","dough"],
+      ingredients:c.rows.map(row=>{const g=row.g<10?Math.round(row.g*10)/10:Math.round(row.g);return{qty:g,unit:"g",item:row.name+(/yeast/i.test(row.name)&&yeastHint(row.g)?` (${yeastHint(row.g)})`:""),grams:g}}),
       steps:doughSteps(c),notes:`Each ball is ${c.ball} g. Hydration ${c.water}%.`,source:"Recipe Box dough calculator"};
-    a.disabled=true;const ok=await saveRecipe(rec);a.disabled=false;
-    if(ok){S.id=rec.id;S.view="detail";S.servings=null;S.checked.clear();render();window.scrollTo(0,0);toast("Saved to your Recipe Box")}
+    a.disabled=true;const how=await saveRecipe(rec);a.disabled=false;
+    if(how){S.id=rec.id;S.view="detail";S.servings=null;S.checked.clear();render();window.scrollTo(0,0);const msg=savedMessage(how);if(msg)toast(msg)}
   }
-  else if(act==="home"){S.view="list";S.cook&&setCook(false);S.status="";render();window.scrollTo(0,0)}
-  else if(act==="tag"){S.tag=a.dataset.tag;renderList()}
-  else if(act==="open"){S.id=a.dataset.id;S.view="detail";S.servings=null;S.checked.clear();S.adjustOpen=false;render();window.scrollTo(0,0)}
+  else if(act==="home"){S.view="list";if(S.cook)await setCook(false);S.status="";render();window.scrollTo(0,0)}
+  else if(act==="tag"){S.tag=a.dataset.tag;S.showAll=false;renderList()}
+  else if(act==="open"){S.id=a.dataset.id;S.view="detail";S.servings=null;S.checked.clear();S.adjustOpen=false;S.cook=false;render();window.scrollTo(0,0)}
   else if(act==="serv"){const r=S.recipes.get(S.id);S.servings=Math.max(1,(S.servings||r.servings)+ +a.dataset.d);render()}
-  else if(act==="units"){S.grams=a.dataset.g==="1";try{localStorage.setItem("rb-grams",S.grams?"1":"0")}catch(e){}render()}
-  else if(act==="check"){if(!S.cook)return;const k=a.dataset.key;S.checked.has(k)?S.checked.delete(k):S.checked.add(k);render()}
+  else if(act==="units"){S.grams=a.dataset.g==="1";try{localStorage.setItem("rb-grams",S.grams?"1":"0")}catch(err){}render()}
+  else if(act==="check"){const k=a.dataset.key;if(!k)return;S.checked.has(k)?S.checked.delete(k):S.checked.add(k);render()}
   else if(act==="cook")setCook(!S.cook);
   else if(act==="timer"){startTimer(+a.dataset.min,a.dataset.label)}
   else if(act==="timer-x"){S.timers=S.timers.filter(t=>t.id!==a.dataset.id);drawTimers()}
-  else if(act==="edit"){const r=S.recipes.get(S.id);S.draft=normalize(r);S.editMode="edit";S.view="edit";render()}
+  else if(act==="edit"){const r=S.recipes.get(S.id);S.draft={...normalize(r),image:r.image,prepMinutes:r.prepMinutes,cookMinutes:r.cookMinutes,totalMinutes:r.totalMinutes};S.editMode="edit";S.view="edit";render()}
   else if(act==="back-detail"){S.view="detail";render()}
-  else if(act==="del"){const r=S.recipes.get(S.id);if(confirm(`Delete "${r.title}"? This can't be undone.`)){await deleteRecipe(S.id);S.view="list";render();toast("Recipe deleted")}}
-  else if(act==="adjust-open"){S.adjustOpen=true;S.status="";renderAdjust();document.getElementById("adj").focus()}
-  else if(act==="adjust-close"){S.adjustOpen=false;document.getElementById("adjust").innerHTML=""}
+  else if(act==="del"){const r=S.recipes.get(S.id);if(confirm(`Delete "${r.title}"? This can't be undone.`)){const how=await deleteRecipe(S.id);if(how===false)return;S.view="list";render();toast(how==="shared"?"Deleted. It'll disappear for everyone in about a minute.":"Deleted on this phone.")}}
+  else if(act==="adjust-open"){S.adjustOpen=true;S.status="";renderAdjust();const box=document.getElementById("adj");if(box)box.focus()}
+  else if(act==="adjust-close"){S.adjustOpen=false;const box=document.getElementById("adjust");if(box)box.innerHTML=""}
   else if(act==="adjust-go")adjustRecipe();
-  else if(act==="tab"){S.addTab=a.dataset.tab;S.status="";render()}
-  else if(act==="paste-go"){if(S.pasteText.trim().length<20){S.status="Paste the whole recipe first.";S.statusErr=true;return render()}importFrom(S.pasteText,null)}
   else if(act==="blank"){S.draft=normalize({title:""});S.draft.title="";S.editMode="new";S.view="edit";render()}
+  else if(act==="paste-use"){
+    if(S.pasteText.trim().length<10){toast("Paste the recipe text first.");return}
+    if(S.claudePaste&&sample){S.claudePaste=false;importFrom(S.pasteText,null);return}
+    S.draft=parsePasted(S.pasteText);S.editMode="new";S.view="edit";render();
+  }
+  else if(act==="import-go"){
+    if(S.busy)return;
+    const url=(document.getElementById("import-url")||{}).value||S.importUrl;
+    S.importUrl=(url||"").trim();
+    if(!/^https?:\/\//i.test(S.importUrl)){S.status="Paste a full recipe link, starting with https://";S.statusErr=true;render();return}
+    runImport(S.importUrl);
+  }
+  else if(act==="save-token"){
+    const value=(document.getElementById("token").value||"").trim();
+    if(!value){S.status="Paste a token first.";S.statusErr=true;render();return}
+    setToken(value);
+    try{await ghFetch(GH_API);S.status="Token saved on this phone.";S.statusErr=false;toast("Token saved on this phone.")}
+    catch(err){setToken("");S.status=err.message;S.statusErr=true}
+    render();
+  }
+  else if(act==="clear-token"){setToken("");S.status="Token removed from this phone.";S.statusErr=false;toast("Token removed.");render()}
+  else if(act==="photo-open"){
+    const slot=document.getElementById("photo-slot");
+    if(slot)slot.innerHTML=`<label class="choice">Take or choose a photo<input class="field" style="margin-top:8px" type="file" id="pic" accept="image/*"></label>`;
+    const pic=document.getElementById("pic");if(pic)pic.addEventListener("change",()=>pic.files[0]&&importFrom(null,pic.files[0]));
+  }
+  else if(act==="claude-paste"){S.claudePaste=true;S.view="paste";render()}
   else if(act==="save"){
     const d=readForm();if(!document.getElementById("f-title").value.trim()){toast("Give the recipe a name first.");return}
     const replace=a.dataset.as==="replace"&&S.id&&S.recipes.has(S.id);
-    const rec={...d,id:replace?S.id:uid(),created:replace?(S.recipes.get(S.id).created||Date.now()):Date.now()};
-    a.disabled=true;const ok=await saveRecipe(rec);a.disabled=false;
-    if(ok){S.id=rec.id;S.view="detail";S.servings=null;render();window.scrollTo(0,0);toast("Recipe saved")}
+    const rec={...d,id:replace?S.id:uniqueId(d.title),created:replace?(S.recipes.get(S.id).created||Date.now()):Date.now()};
+    a.disabled=true;const how=await saveRecipe(rec);a.disabled=false;
+    if(how){S.id=rec.id;S.view="detail";S.servings=null;render();window.scrollTo(0,0);const msg=savedMessage(how);if(msg)toast(msg)}
   }
 });
 
-/* ---------- start ---------- */
 render();
 (async()=>{
   if(window.claude&&claude.use){try{db=await claude.use("db")}catch(e){db=null}}

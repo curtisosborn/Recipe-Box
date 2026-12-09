@@ -1,0 +1,52 @@
+name: Import recipe
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Recipe page URL
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-recipe
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Import
+        env:
+          RECIPE_URL: ${{ inputs.url }}
+        run: python3 scripts/import_recipe.py "$RECIPE_URL"
+
+      - name: Commit and push
+        run: |
+          python3 - << 'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+          meta_path = Path("import-meta.json")
+          meta = json.loads(meta_path.read_text(encoding="utf-8"))
+          meta_path.unlink()
+          title = " ".join(str(meta.get("title") or "recipe").split())[:120]
+          subprocess.check_call(["git", "config", "user.name", "Recipe Box"])
+          subprocess.check_call(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"])
+          subprocess.check_call(["git", "add", "recipes"])
+          if subprocess.call(["git", "diff", "--cached", "--quiet"]) == 0:
+              raise SystemExit("Nothing to commit")
+          subprocess.check_call(["git", "commit", "-m", f"Import recipe: {title}"])
+          subprocess.check_call(["git", "push"])
+          PY
