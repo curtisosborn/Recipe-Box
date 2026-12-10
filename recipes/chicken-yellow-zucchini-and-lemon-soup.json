@@ -1,0 +1,90 @@
+{
+  "created": 1796932221284,
+  "ingredients": [
+    {
+      "grams": null,
+      "item": "small-medium onion (minced)",
+      "qty": 1,
+      "unit": ""
+    },
+    {
+      "grams": null,
+      "item": "medium to large garlic cloves (minced)",
+      "qty": 2,
+      "unit": ""
+    },
+    {
+      "grams": null,
+      "item": "medium yellow squash or zucchini (if large, use 1 1/2 zucchini)",
+      "qty": 2,
+      "unit": ""
+    },
+    {
+      "grams": null,
+      "item": "lemon (zested and juiced)",
+      "qty": 1,
+      "unit": ""
+    },
+    {
+      "grams": 41,
+      "item": "olive oil",
+      "qty": 3,
+      "unit": "tbsp"
+    },
+    {
+      "grams": null,
+      "item": "turmeric",
+      "qty": 2,
+      "unit": "tsp"
+    },
+    {
+      "grams": null,
+      "item": "-5 cups chicken stock (you can use vegetable stock, but the chicken stock adds a certain 'butteriness')",
+      "qty": 4,
+      "unit": ""
+    },
+    {
+      "grams": 113,
+      "item": "(1/2 cup) basmati rice",
+      "qty": 4,
+      "unit": "oz"
+    },
+    {
+      "grams": null,
+      "item": "chicken breast (poached, roasted, broiled or even leftovers, shredded)",
+      "qty": 1,
+      "unit": ""
+    },
+    {
+      "grams": null,
+      "item": "maldon or finishing salt and cracked pepper",
+      "qty": null,
+      "unit": ""
+    },
+    {
+      "grams": null,
+      "item": "chopped fresh dill (garnish)",
+      "qty": 2,
+      "unit": "tbsp"
+    }
+  ],
+  "notes": "Prep 10 min. Cook 20 min.",
+  "servings": 4,
+  "source": "https://thelemonapron.com/chicken-yellow-zucchini-and-lemon-soup/",
+  "steps": [
+    "Wash the zucchini. Don't worry about removing the peel.Slice into rings and then finely dice these- you should end up with little cubes or confetti of yellow zucchini!",
+    "Heat 1 tbsp of olive oil in a medium (large enough to hold all the ingredients) pot over medium high heat.Add the minced onion and garlic. Sauté until just softened.",
+    "Add the zucchini (summer squash) to the onions and garlic. Stir.Add the lemon zest and remaining oil, stir to coat, and then cook on gentle heat for about 5 minutes. Stir occasionally till slightly softened.",
+    "Stir in the turmeric, and then pour in 4 cups of the stock and lemon juice.Finally add in the rice.Cook uncovered for 10-20 minutes at medium high heat, or just until the zucchini (summer squash) and the rice are tender. About 2 minutes before the rice is finished cooking, add the shredded cooked chicken. If you find the soup too thick for your liking, add the remaining cup of stock. Or else use the fifth cup of stock for the avgolemono option before adding it in. See Notes.",
+    "Taste for seasoning. Use salt, pepper, even dill to season. Start with 1/2 tsp of each salt and pepper and move up.This soup is actually even better slightly cooled. So let it cool down to a pleasant warm temperature.Serve with dill fronds if you'd like."
+  ],
+  "tags": [
+    "soup"
+  ],
+  "title": "Chicken, Yellow Zucchini and Lemon Soup",
+  "updated": 1796932221284,
+  "image": "https://thelemonapron.com/wp-content/uploads/2017/08/Chicken-and-Lemon-Soup-4-e1501855931734.jpg",
+  "prepMinutes": 10,
+  "cookMinutes": 20,
+  "totalMinutes": 30
+}
